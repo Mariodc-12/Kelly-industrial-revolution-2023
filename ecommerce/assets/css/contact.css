@@ -1,0 +1,68 @@
+.body{
+  color:#ffffff;
+}
+.con-main{
+    margin-top: 200px;
+    margin-left: 50px;
+    height: 550px;
+    font-family: Arial, Helvetica, sans-serif; 
+  
+}
+.contact-intro{
+    margin-left:350px;
+    margin-bottom: 100px;
+}
+.heading{
+    font-size: 30px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+.care-img{
+    margin-left:40px;
+}
+.care-info{
+    margin-top: 20px;
+    margin-bottom: 10px;
+    width:460px;
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 30px;
+}
+.phone{
+    display: flex;
+    width:170px;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    margin-left: 100px;
+}
+.call{
+    color:#ffffff;
+    height:40px;
+    width:120px;
+    background-color: #ffae00;
+    border-width:0px;
+    border-radius:20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+.call:hover{
+  background-color:#55efc4;
+}
+.phone-svg{
+    margin-top: 0px;
+    font-size: 30px;
+    font-weight: bolder;
+
+}
+.p-svg{
+    height: 35px;
+    padding-left: 5px;
+}
+.con-icon{
+    height: 35px;
+}
+.care-info{
+    display: block;
+}
