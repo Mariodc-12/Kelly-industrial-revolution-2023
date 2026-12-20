@@ -305,7 +305,7 @@
       ccards.slice().sort(function (a, b) {
         return csort.value === 'az' ? a.getAttribute('data-name').localeCompare(b.getAttribute('data-name')) : a.getAttribute('data-order') - b.getAttribute('data-order');
       }).forEach(function (c) { cg.appendChild(c); });
-      ccount.textContent = shown === 1 ? '1 machine' : shown + ' machines';
+      ccount.textContent = shown === 1 ? '1 ' + ccount.getAttribute('data-one') : shown + ' ' + ccount.getAttribute('data-many');
       cempty.hidden = shown !== 0;
       creset.hidden = active === 0;
     };

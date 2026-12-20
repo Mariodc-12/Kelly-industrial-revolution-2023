@@ -25,7 +25,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=6248e81e">
+<link rel="stylesheet" href="/css/style.css?v=ebcec69a">
 
 
 </head>
@@ -59,7 +59,8 @@
     <div class="fld"><label for="e-phone">Phone or WhatsApp number</label><input id="e-phone" name="phone" type="tel" autocomplete="tel" required></div>
     <div class="fld"><label for="e-company">Business name <span class="hint">optional</span></label><input id="e-company" name="company" autocomplete="organization"></div>
     <div class="fld"><label for="e-email">Email <span class="hint">optional</span></label><input id="e-email" name="email" type="email" autocomplete="email"></div>
-    <div class="fld"><label for="e-loc">Delivery location</label><input id="e-loc" name="location" placeholder="City, state and country" required></div>
+    <div class="fld-2"><div class="fld"><label for="e-loc">Delivery city and state</label><input id="e-loc" name="location" placeholder="e.g. Ibadan, Oyo" required></div>
+    <div class="fld"><label for="e-country">Country</label><input id="e-country" name="country" value="Nigeria" autocomplete="country-name" required></div></div>
     <div class="fld-2"><div class="fld"><label for="e-type">Type of business</label><select id="e-type" name="businessType"><option value="">Choose</option><option>Restaurant or fast food</option><option>Bakery</option><option>Hotel or catering</option><option>Food or drink production</option><option>Supermarket or retail</option><option>Home or interiors</option><option>Other</option></select></div>
     <div class="fld"><label for="e-time">When do you need it?</label><select id="e-time" name="timeframe"><option value="">Choose</option><option>As soon as possible</option><option>Within a month</option><option>Within 3 months</option><option>Just planning</option></select></div></div>
     <div class="fld"><label for="e-notes">Notes <span class="hint">optional</span></label><textarea id="e-notes" name="notes" placeholder="Capacity, voltage, budget or anything else we should know"></textarea></div>
@@ -69,7 +70,7 @@
     <a class="btn btn-wa btn-block" id="enq-wa" data-wa-track target="_blank" rel="noopener"><img src="/img/brand/whatsapp.svg" alt="" width="22" height="22">Send on WhatsApp instead</a>
     <p class="pp-note">Free quotation. No payment is taken on this website.</p>
   </form>
-  <div class="panel done" id="enq-done" hidden><h2>Enquiry received</h2><p>Thank you. We will contact you on the number you gave, usually on WhatsApp, with your quotation.</p><div class="hero-act"><a class="btn" href="/shop/">Keep browsing</a><a class="btn btn-wa" href="https://wa.me/2347045906030?text=Hello%20Kelly%20Industrial%20Revolution%2C%20I%20just%20sent%20an%20enquiry%20on%20your%20website." data-wa-track target="_blank" rel="noopener"><img src="/img/brand/whatsapp.svg" alt="" width="22" height="22">Chat on WhatsApp</a></div></div>
+  <div class="panel done" id="enq-done" hidden><h2>Enquiry received</h2><p class="ref">Your reference: <strong id="enq-ref"></strong></p><p>Thank you. We will contact you on the number you gave, usually on WhatsApp, with your quotation. Quote the reference if you message us.</p><div class="hero-act"><a class="btn" href="/shop/">Keep browsing</a><a class="btn btn-wa" href="https://wa.me/2347045906030?text=Hello%20Kelly%20Industrial%20Revolution%2C%20I%20just%20sent%20an%20enquiry%20on%20your%20website." data-wa-track target="_blank" rel="noopener"><img src="/img/brand/whatsapp.svg" alt="" width="22" height="22">Chat on WhatsApp</a></div></div>
 </div></main>
 <footer class="ft"><div class="wrap ft-grid">
   <div class="ft-brand"><img src="/img/brand/logo.png" alt="Kelly Industrial Revolution" width="146" height="46"><p>Commercial kitchen, bakery and factory equipment in Lagos. Equipment sourced from international manufacturers, with consultation, delivery and after-sales support.</p><div class="ft-soc"><a href="https://www.instagram.com/kelly_industrial_revolution" rel="noopener" target="_blank" aria-label="Instagram"><img src="/img/brand/instagram.svg" alt="" width="26" height="26"></a></div></div>
@@ -79,7 +80,7 @@
 </div><div class="wrap ft-legal"><span>&copy; 2026 Kelly Industrial Revolution. All rights reserved.</span></div></footer>
 <a class="fab-wa" href="https://wa.me/2347045906030?text=Hello%20Kelly%20Industrial%20Revolution%2C%20I%20need%20help%20choosing%20equipment." data-wa-track target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><img src="/img/brand/whatsapp.svg" alt="" width="30" height="30"></a>
 <a class="fab-list" href="/enquiry/" data-show="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Enquiry list</span><span class="count" data-count data-zero="true">0</span></a>
-<script src="/js/catalog.js?v=b713c2ae"></script>
-<script src="/js/app.js?v=856e03f1" defer></script>
+<script src="/js/catalog.js?v=bef27e3c"></script>
+<script src="/js/app.js?v=3d162f39" defer></script>
 </body>
 </html>

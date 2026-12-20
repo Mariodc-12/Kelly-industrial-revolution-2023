@@ -57,6 +57,19 @@ test('first-time import, then catalogue is public', async () => {
   assert.equal(cat.body.categories.length, seed.categories.length);
 });
 
+test('update items can be merged in once, without touching existing products', async () => {
+  const before = (await call('GET', '/api/admin/products')).body.products.length;
+  const extra = { id: 'x1', slug: 'test-new-door', name: 'Test new door', category: 'fancy-doors', status: 'published', batch: 'doors-9', images: [] };
+  const r = await call('POST', '/api/admin/import', { merge: true, products: [extra, seed.products[0]], categories: seed.categories });
+  assert.equal(r.body.added, 1, 'only the batch-tagged new item is added');
+  const again = await call('POST', '/api/admin/import', { merge: true, products: [extra], categories: seed.categories });
+  assert.equal(again.body.added, 0, 'a batch is applied only once');
+  assert.equal((await call('GET', '/api/admin/products')).body.products.length, before + 1);
+  assert.deepEqual((await call('GET', '/api/admin/dashboard')).body.seedBatches.includes('doors-9'), true);
+  const p = (await call('GET', '/api/admin/products')).body.products.find((x) => x.slug === 'test-new-door');
+  await call('DELETE', '/api/admin/products/' + p.id);
+});
+
 test('product code is kept when saved', async () => {
   const c = await call('POST', '/api/admin/products', { name: 'Coded Oven', category: 'ovens', sku: 'kir-ov-0001' });
   assert.equal(c.body.product.sku, 'KIR-OV-0001');

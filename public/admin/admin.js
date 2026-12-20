@@ -102,10 +102,15 @@
 
   // ---------- dashboard ----------
   function viewDashboard() {
-    Promise.all([api('dashboard'), api('health')]).then(function (r) {
+    Promise.all([api('dashboard'), api('health'), fetch('/admin/seed.json').then(function (x) { return x.ok ? x.json() : { products: [] }; }).catch(function () { return { products: [] }; })]).then(function (r) {
       var d = r[0], h = r[1], c = d.counts;
+      var have = {}; state.products.forEach(function (p) { have[p.slug] = 1; });
+      var fresh = (r[2].products || []).filter(function (p) { return p.batch && d.seedBatches.indexOf(p.batch) === -1 && !have[p.slug]; });
       state.newLeads = c.newLeads;
       var h1 = '<div class="head"><h1>Home</h1></div>';
+      if (!d.empty && fresh.length) {
+        h1 += '<div class="banner"><div><b>' + fresh.length + ' new product' + (fresh.length === 1 ? '' : 's') + ' came with the latest update.</b><div class="small">' + esc(fresh.slice(0, 3).map(function (p) { return p.name; }).join(', ')) + (fresh.length > 3 ? ' and more' : '') + '. Add them to your catalogue, then edit or publish them.</div></div><button class="btn" id="addnew">Add them</button></div>';
+      }
       if (d.empty) {
         h1 += '<div class="banner"><div><b>Start by loading your current catalogue.</b><div class="small">This copies the ' + '76 machines already on the website into the admin so you can edit them.</div></div><button class="btn" id="imp">Import current catalogue</button></div>';
       } else if (d.unpublished) {
@@ -127,6 +132,11 @@
         '<li class="' + (h.publish ? '' : 'no') + '">Publish button connected' + (h.publish ? '' : ' <span class="muted small">(add BUILD_HOOK_URL in Netlify)</span>') + '</li>' +
         '<li class="' + (h.email || h.webhook ? '' : 'no') + '">Lead alerts to email or Slack' + (h.email || h.webhook ? '' : ' <span class="muted small">(optional, see SETUP.md)</span>') + '</li></ul></section>';
       shell('', h1);
+      var addnew = $('#addnew');
+      if (addnew) addnew.addEventListener('click', function () {
+        addnew.disabled = true; addnew.textContent = 'Adding...';
+        api('import', 'POST', { merge: true, products: r[2].products, categories: r[2].categories || [] }).then(function (x) { toast(x.added + ' added. Publish to show them on the website.'); return loadRefs(); }).then(viewDashboard).catch(function (e) { addnew.disabled = false; addnew.textContent = 'Add them'; toast(e.message, true); });
+      });
       var imp = $('#imp'), pub = $('#pub');
       if (imp) imp.addEventListener('click', importSeed);
       if (pub) pub.addEventListener('click', publish);

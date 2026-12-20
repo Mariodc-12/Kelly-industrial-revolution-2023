@@ -16,6 +16,15 @@ import { categories } from './taxonomy.mjs';
 export { categories };
 
 const P = {
+  'fancy-doors': [
+    ['Wave pattern wood and metal entrance door', ['wave-pattern-wood-and-metal-entrance-door.jpg'], null, { note: "A flowing wave pattern in warm wood and dark metal slats, with a long recessed handle. Made to order: send the size, style and quantity for a quotation." }],
+    ['Walnut pivot entrance door with long handle', ['walnut-pivot-entrance-door-with-long-handle.jpg'], null, { note: "A tall wood-grain pivot door with a clean panel design and a full-length handle. Made to order: send the size, style and quantity for a quotation." }],
+    ['Carved geometric wooden entrance door', ['carved-geometric-wooden-entrance-door.jpg'], null, { note: "A deeply carved geometric pattern in a timber-framed door. Made to order: send the size, style and quantity for a quotation." }],
+    ['Lattice carved dark wood pivot door', ['lattice-carved-dark-wood-pivot-door.jpg'], null, { note: "A dark wood pivot door with a carved lattice panel and a long steel handle. Made to order: send the size, style and quantity for a quotation." }],
+    ['Walnut entrance door with side glass panel', ['walnut-entrance-door-with-side-glass-panel.jpg'], null, { note: "A wood-grain entrance door with a black frame and a matching side glass panel. Made to order: send the size, style and quantity for a quotation." }],
+    ['Modern wood panel door with glass inset', ['modern-wood-panel-door-with-glass-inset.jpg'], null, { note: "Angled wood panels with a tall glass inset and a keypad-style lock. Made to order: send the size, style and quantity for a quotation." }],
+    ['Wood door with gold geometric inlay', ['wood-door-with-gold-geometric-inlay.jpg'], null, { note: "A dark wood pivot door with a gold-toned geometric inlay pattern. Made to order: send the size, style and quantity for a quotation." }],
+  ],
   'blenders': [
     ['2.5L commercial electric smoothie blender', ['blender 1.jpg'], 64000],
     ['2.7L commercial vacuum blender juicer', ['blender 2.jpg'], 85000],

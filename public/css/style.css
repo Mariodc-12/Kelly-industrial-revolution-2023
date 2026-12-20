@@ -507,3 +507,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .pp-more .pp-faq { grid-column: 1 / -1; }
 }
 @media print { .catbar, .map { display: none !important; } }
+
+/* ---- phone polish: tidy hero lineup, equal buttons, floating buttons ---- */
+.hero .hero-act .btn { flex: 1 1 200px; }
+.rib li:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .1); }
+.fab-wa { left: auto; right: 14px; width: 50px; height: 50px; }
+.fab-list { right: auto; left: 14px; }
+.ft { padding-bottom: 84px; }
+@media (max-width: 719px) {
+  .lineup { display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: auto; margin: 22px 0 0; padding: 0 0 26px; }
+  .lu { position: static; flex: 1 1 0; min-width: 0; max-width: 38%; width: auto; height: auto; max-height: 250px; object-fit: contain; object-position: bottom; bottom: auto; }
+  .lu1, .lu5, .lu6 { display: none; }
+  .lu2 { max-height: 230px; }
+  .lu3 { max-height: 280px; }
+  .lu4 { max-height: 200px; }
+  .dv { padding: 20px 18px; }
+  .floor { bottom: 26px; left: 0; right: 0; }
+}
+@media (min-width: 720px) { .fab-wa { width: 52px; height: 52px; } }

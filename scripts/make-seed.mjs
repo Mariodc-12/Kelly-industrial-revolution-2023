@@ -17,7 +17,8 @@ const seed = {
   products: products.map((p, order) => ({
     id: p.slug, slug: p.slug, name: p.name, category: p.category, status: 'published',
     featured: site.featured.includes(p.slug),
-    description: catBy[p.category].blurb + (p.condition === 'UK-used' ? ' This unit is UK-used.' : ''),
+    description: p.note || (catBy[p.category].blurb + (p.condition === 'UK-used' ? ' This unit is UK-used.' : '')),
+    batch: p.category === 'fancy-doors' ? 'doors-1' : undefined,   // lets the admin offer new catalogue items after an update
     condition: p.condition || '',
     price: p.price ?? null,          // old-site prices; only shown when "Show prices" is switched on in Settings
     specs: p.specs || deriveSpecs(p.name),
