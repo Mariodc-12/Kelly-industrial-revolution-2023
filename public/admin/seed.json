@@ -1,0 +1,2444 @@
+{
+ "categories": [
+  {
+   "slug": "cookers-and-grills",
+   "name": "Cookers and grills",
+   "division": "commercial-kitchen",
+   "cover": "cooker3.jpg",
+   "intro": "Gas range cookers with ovens, electric cookers and grills for restaurants, hotels and canteens.",
+   "blurb": "Gas and electric cookers, range cookers with ovens and grills for restaurant, hotel and canteen kitchens.",
+   "about": "Range cookers give a busy kitchen several burners and an oven in one footprint. Tell us your menu and daily covers and we will recommend the number of burners and the fuel type.",
+   "uses": [
+    "Restaurants",
+    "Hotels",
+    "Canteens and catering"
+   ],
+   "complements": [
+    "deep-fryers",
+    "buffet-and-stainless-steel",
+    "fridges-and-showcases",
+    "grinders-and-cutters"
+   ]
+  },
+  {
+   "slug": "deep-fryers",
+   "name": "Deep fryers",
+   "division": "commercial-kitchen",
+   "cover": "deep fryer 3.jpg",
+   "intro": "Single and double commercial deep fryers in electric and gas models for chips, chicken and snacks.",
+   "blurb": "Single and double deep fryers for chips, chicken, plantain and other fried snacks at commercial volume.",
+   "about": "Fryer capacity decides how fast you can serve in the rush. Double-tank models let you fry two products at once without flavour crossover.",
+   "uses": [
+    "Fast food",
+    "Restaurants",
+    "Snack sellers"
+   ],
+   "complements": [
+    "cookers-and-grills",
+    "grinders-and-cutters",
+    "buffet-and-stainless-steel",
+    "fridges-and-showcases"
+   ]
+  },
+  {
+   "slug": "blenders",
+   "name": "Commercial blenders",
+   "division": "commercial-kitchen",
+   "cover": "blender 3.jpg",
+   "intro": "Heavy-duty smoothie, juice and vacuum blenders built for bars, juice shops and restaurant kitchens.",
+   "blurb": "Heavy-duty blenders for smoothies, juices, sauces and crushed ice, built for continuous commercial use.",
+   "about": "Commercial blenders run longer and harder than home models. Choose by jar capacity and motor power for your daily volume, and ask us about vacuum and sound-cover versions for juice bars and cafes.",
+   "uses": [
+    "Juice bars",
+    "Restaurants",
+    "Cafes and bakeries",
+    "Hotels"
+   ],
+   "complements": [
+    "juicers-and-slush",
+    "fridges-and-showcases",
+    "ice-cream-machines"
+   ]
+  },
+  {
+   "slug": "grinders-and-cutters",
+   "name": "Grinders, mincers and cutters",
+   "division": "commercial-kitchen",
+   "cover": "grinder 2.jpg",
+   "intro": "Meat mincers, potato and chips cutters, and vegetable cutters for kitchens and processors.",
+   "blurb": "Meat mincers, potato and chips cutters, and vegetable cutters for kitchens and food processors.",
+   "about": "Cutters give uniform pieces in a fraction of the hand-prep time. Mincers handle meat and other ingredients for sausages, fillings and sauces.",
+   "uses": [
+    "Restaurants",
+    "Fast food",
+    "Food processors"
+   ],
+   "complements": [
+    "deep-fryers",
+    "cookers-and-grills",
+    "packaging-machines"
+   ]
+  },
+  {
+   "slug": "fridges-and-showcases",
+   "name": "Fridges and display showcases",
+   "division": "commercial-kitchen",
+   "cover": "fridge 1.jpg",
+   "intro": "Glass-door display coolers, freezers, cake chillers and snack warmers for shops and bakeries.",
+   "blurb": "Glass-door coolers, display freezers, cake chillers and snack warmers that show products and keep them at the right temperature.",
+   "about": "Display units sell for you. Cold showcases keep drinks, cakes and ice cream attractive, and warmers keep snacks hot at the counter.",
+   "uses": [
+    "Supermarkets",
+    "Bakeries",
+    "Restaurants",
+    "Drink and snack shops"
+   ],
+   "complements": [
+    "ovens",
+    "ice-cream-machines",
+    "supermarket-equipment"
+   ]
+  },
+  {
+   "slug": "buffet-and-stainless-steel",
+   "name": "Buffet and stainless steel",
+   "division": "commercial-kitchen",
+   "cover": "display tray.jpg",
+   "intro": "Chafing dishes, food warmers, trolleys and stainless steel workbenches for catering and hotels.",
+   "blurb": "Chafing dishes, food warmers, trolleys and stainless steel workbenches for catering, hotels and kitchens.",
+   "about": "Stainless steel is easy to clean and lasts in a busy kitchen. Buffet equipment keeps food hot and presentable for events and hotel service.",
+   "uses": [
+    "Hotels",
+    "Caterers",
+    "Restaurants"
+   ],
+   "complements": [
+    "cookers-and-grills",
+    "fridges-and-showcases",
+    "deep-fryers"
+   ]
+  },
+  {
+   "slug": "ovens",
+   "name": "Bakery ovens",
+   "division": "bakery",
+   "cover": "oven-3.jpg",
+   "intro": "Deck ovens for bread, cakes and pastries, from small bakeries to full production lines.",
+   "blurb": "Deck ovens for bread, cakes, pastries and snacks, from small bakeries to production bakeries.",
+   "about": "Deck ovens are sized by decks and trays. More decks bake more product at the same time in the same floor space. Tell us your daily output and we will recommend a size.",
+   "uses": [
+    "Bakeries",
+    "Cake makers",
+    "Hotels and catering"
+   ],
+   "complements": [
+    "mixers",
+    "bakery-machines",
+    "fridges-and-showcases",
+    "packaging-machines"
+   ]
+  },
+  {
+   "slug": "mixers",
+   "name": "Dough and cake mixers",
+   "division": "bakery",
+   "cover": "Mixer 4.jpg",
+   "intro": "Planetary and spiral mixers for dough, cake batter and cream in bakeries of every size.",
+   "blurb": "Planetary and spiral mixers for dough, cake batter and cream, in sizes from small shops to industrial bakeries.",
+   "about": "Match the mixer to your batch size. Spiral mixers suit heavy bread dough, while planetary mixers handle cake batter, cream and lighter doughs.",
+   "uses": [
+    "Bakeries",
+    "Cake makers",
+    "Pastry kitchens"
+   ],
+   "complements": [
+    "ovens",
+    "bakery-machines",
+    "fridges-and-showcases"
+   ]
+  },
+  {
+   "slug": "bakery-machines",
+   "name": "Dough and bread machines",
+   "division": "bakery",
+   "cover": "dough divider 2.jpg",
+   "intro": "Dough dividers, sheeters and bread slicers that speed up daily bakery production.",
+   "blurb": "Dough dividers, dough sheeters and bread slicers that speed up repeat bakery work and keep portions consistent.",
+   "about": "Dividers and sheeters give you even portions and thickness, and slicers give uniform loaves. They cut labour and waste once volumes grow.",
+   "uses": [
+    "Bakeries",
+    "Production bakeries"
+   ],
+   "complements": [
+    "ovens",
+    "mixers",
+    "packaging-machines"
+   ]
+  },
+  {
+   "slug": "ice-cream-machines",
+   "name": "Ice cream machines",
+   "division": "drinks-and-snacks",
+   "cover": "ice-cream 3.jpg",
+   "intro": "Soft-serve, batch and roll ice cream machines for shops, cafes and street vendors.",
+   "blurb": "Soft-serve, batch and roll ice cream machines for shops, cafes, events and street vendors.",
+   "about": "Soft-serve machines dispense from nozzles, while batch machines make hard ice cream in larger runs. Choose by number of flavours and how many servings you sell at peak.",
+   "uses": [
+    "Ice cream shops",
+    "Cafes",
+    "Event vendors"
+   ],
+   "complements": [
+    "fridges-and-showcases",
+    "juicers-and-slush",
+    "snack-machines"
+   ]
+  },
+  {
+   "slug": "juicers-and-slush",
+   "name": "Juicers and slush machines",
+   "division": "drinks-and-snacks",
+   "cover": "juicer.jpg",
+   "intro": "Orange juicers, juice extractors, sugar cane extractors and slush machines.",
+   "blurb": "Orange juicers, juice extractors, sugar cane extractors and slush machines for juice bars and drink businesses.",
+   "about": "Pick a juicer by the fruit you sell and the volume you need per hour. Slush machines add a cold-drink line that sells well in hot weather.",
+   "uses": [
+    "Juice bars",
+    "Restaurants",
+    "Drink producers"
+   ],
+   "complements": [
+    "blenders",
+    "packaging-machines",
+    "fridges-and-showcases"
+   ]
+  },
+  {
+   "slug": "snack-machines",
+   "name": "Snack and street food machines",
+   "division": "drinks-and-snacks",
+   "cover": "cotton candy machine.jpg",
+   "intro": "Popcorn, cotton candy, waffle, plantain chip and peanut coating machines for snack businesses.",
+   "blurb": "Popcorn, cotton candy, waffle, plantain chip and peanut coating machines for snack and street food businesses.",
+   "about": "Snack machines are a low-cost way to start a food business. Small footprints and quick preparation make them popular with event vendors and shops.",
+   "uses": [
+    "Snack sellers",
+    "Event vendors",
+    "Shops and parks"
+   ],
+   "complements": [
+    "deep-fryers",
+    "packaging-machines",
+    "fridges-and-showcases"
+   ]
+  },
+  {
+   "slug": "packaging-machines",
+   "name": "Packaging and sealing machines",
+   "division": "industrial",
+   "cover": "band sealing machine.jpg",
+   "intro": "Sealers, fillers, labellers, cappers and coding printers for packaged food and drinks.",
+   "blurb": "Sealers, fillers, labellers, cappers and coding printers for packaged food and drink products.",
+   "about": "Packaging turns a product into something you can sell on a shelf. Match the machine to the pack you use: pouches, sachets, bottles or wrapped food.",
+   "uses": [
+    "Food and drink producers",
+    "Bakeries",
+    "Water and juice producers"
+   ],
+   "complements": [
+    "industrial-machines",
+    "juicers-and-slush",
+    "snack-machines",
+    "ovens"
+   ]
+  },
+  {
+   "slug": "industrial-machines",
+   "name": "Industrial machines",
+   "division": "industrial",
+   "cover": "dehydrator.jpg",
+   "intro": "Air compressors, dehydrators, oil extractors and grinders for small and medium factories.",
+   "blurb": "Air compressors, dehydrators, oil extractors and grinders for small and medium factories and workshops.",
+   "about": "These machines support production lines and workshops. Tell us the throughput and power supply you have and we will confirm the right model.",
+   "uses": [
+    "Small factories",
+    "Workshops",
+    "Food processors"
+   ],
+   "complements": [
+    "packaging-machines",
+    "grinders-and-cutters",
+    "juicers-and-slush"
+   ]
+  },
+  {
+   "slug": "supermarket-equipment",
+   "name": "Supermarket equipment",
+   "division": "retail",
+   "cover": "shelf.jpg",
+   "intro": "Display shelves, shopping trolleys and digital scales for supermarkets and retail shops.",
+   "blurb": "Display shelves, shopping trolleys and digital scales for supermarkets, minimarts and retail shops.",
+   "about": "Good shelving and scales keep a shop organised and accurate. We can supply a full shop fit-out from one place.",
+   "uses": [
+    "Supermarkets",
+    "Minimarts",
+    "Retail shops"
+   ],
+   "complements": [
+    "fridges-and-showcases",
+    "packaging-machines"
+   ]
+  },
+  {
+   "slug": "fancy-doors",
+   "name": "Fancy doors",
+   "division": "doors-and-decor",
+   "cover": null,
+   "intro": "Decorative and security doors for homes, offices, hotels and commercial buildings.",
+   "blurb": "Decorative and security doors for homes, offices, hotels and commercial buildings.",
+   "about": "Tell us the opening size, material and style you want, with a photo if you have one. We will come back with options and a quotation.",
+   "uses": [
+    "Homes",
+    "Offices",
+    "Hotels and commercial buildings"
+   ],
+   "complements": [
+    "home-decor"
+   ]
+  },
+  {
+   "slug": "home-decor",
+   "name": "Home décor",
+   "division": "doors-and-decor",
+   "cover": null,
+   "intro": "Décor and finishing pieces for homes, hotels, restaurants and offices.",
+   "blurb": "Décor and finishing pieces for homes, hotels, restaurants and offices.",
+   "about": "Send us the look you are after and the space it is for. We will reply with options and a quotation.",
+   "uses": [
+    "Homes",
+    "Hotels",
+    "Restaurants and offices"
+   ],
+   "complements": [
+    "fancy-doors"
+   ]
+  }
+ ],
+ "products": [
+  {
+   "id": "2-plate-electric-cooker",
+   "slug": "2-plate-electric-cooker",
+   "name": "2 plate electric cooker",
+   "category": "cookers-and-grills",
+   "status": "published",
+   "featured": false,
+   "description": "Gas and electric cookers, range cookers with ovens and grills for restaurant, hotel and canteen kitchens.",
+   "condition": "",
+   "price": 64000,
+   "specs": [
+    [
+     "Plates",
+     "2"
+    ],
+    [
+     "Power source",
+     "Electric"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/2-plate-electric-cooker-1.webp",
+     "sm": "/img/p/2-plate-electric-cooker-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 0,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "4-burner-gas-range-cooker-with-oven",
+   "slug": "4-burner-gas-range-cooker-with-oven",
+   "name": "4 burner gas range cooker with oven",
+   "category": "cookers-and-grills",
+   "status": "published",
+   "featured": false,
+   "description": "Gas and electric cookers, range cookers with ovens and grills for restaurant, hotel and canteen kitchens.",
+   "condition": "",
+   "price": 85000,
+   "specs": [
+    [
+     "Burners",
+     "4"
+    ],
+    [
+     "Fuel",
+     "Gas"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/4-burner-gas-range-cooker-with-oven-1.webp",
+     "sm": "/img/p/4-burner-gas-range-cooker-with-oven-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 1,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "6-burner-gas-range-cooker-with-oven",
+   "slug": "6-burner-gas-range-cooker-with-oven",
+   "name": "6 burner gas range cooker with oven",
+   "category": "cookers-and-grills",
+   "status": "published",
+   "featured": false,
+   "description": "Gas and electric cookers, range cookers with ovens and grills for restaurant, hotel and canteen kitchens.",
+   "condition": "",
+   "price": 150000,
+   "specs": [
+    [
+     "Burners",
+     "6"
+    ],
+    [
+     "Fuel",
+     "Gas"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/6-burner-gas-range-cooker-with-oven-1.webp",
+     "sm": "/img/p/6-burner-gas-range-cooker-with-oven-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 2,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "2-burner-gas-range-cooker",
+   "slug": "2-burner-gas-range-cooker",
+   "name": "2 burner gas range cooker",
+   "category": "cookers-and-grills",
+   "status": "published",
+   "featured": false,
+   "description": "Gas and electric cookers, range cookers with ovens and grills for restaurant, hotel and canteen kitchens.",
+   "condition": "",
+   "price": 150000,
+   "specs": [
+    [
+     "Burners",
+     "2"
+    ],
+    [
+     "Fuel",
+     "Gas"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/2-burner-gas-range-cooker-1.webp",
+     "sm": "/img/p/2-burner-gas-range-cooker-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 3,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "double-sided-grill-press",
+   "slug": "double-sided-grill-press",
+   "name": "Double-sided grill press",
+   "category": "cookers-and-grills",
+   "status": "published",
+   "featured": false,
+   "description": "Gas and electric cookers, range cookers with ovens and grills for restaurant, hotel and canteen kitchens.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/double-sided-grill-press-1.webp",
+     "sm": "/img/p/double-sided-grill-press-1-sm.webp",
+     "kind": "scene"
+    },
+    {
+     "src": "/img/p/double-sided-grill-press-2.webp",
+     "sm": "/img/p/double-sided-grill-press-2-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 4,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "gas-barbecue-grill-on-trolley",
+   "slug": "gas-barbecue-grill-on-trolley",
+   "name": "Gas barbecue grill on trolley",
+   "category": "cookers-and-grills",
+   "status": "published",
+   "featured": false,
+   "description": "Gas and electric cookers, range cookers with ovens and grills for restaurant, hotel and canteen kitchens.",
+   "condition": "",
+   "price": null,
+   "specs": [
+    [
+     "Fuel",
+     "Gas"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/gas-barbecue-grill-on-trolley-1.webp",
+     "sm": "/img/p/gas-barbecue-grill-on-trolley-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 5,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "12-litre-electric-double-deep-fryer",
+   "slug": "12-litre-electric-double-deep-fryer",
+   "name": "12 litre electric double deep fryer",
+   "category": "deep-fryers",
+   "status": "published",
+   "featured": false,
+   "description": "Single and double deep fryers for chips, chicken, plantain and other fried snacks at commercial volume.",
+   "condition": "",
+   "price": 64000,
+   "specs": [
+    [
+     "Capacity",
+     "12 litres"
+    ],
+    [
+     "Power source",
+     "Electric"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/12-litre-electric-double-deep-fryer-1.webp",
+     "sm": "/img/p/12-litre-electric-double-deep-fryer-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 6,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "20-litre-commercial-double-deep-fryer",
+   "slug": "20-litre-commercial-double-deep-fryer",
+   "name": "20 litre commercial double deep fryer",
+   "category": "deep-fryers",
+   "status": "published",
+   "featured": true,
+   "description": "Single and double deep fryers for chips, chicken, plantain and other fried snacks at commercial volume.",
+   "condition": "",
+   "price": 150000,
+   "specs": [
+    [
+     "Capacity",
+     "20 litres"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/20-litre-commercial-double-deep-fryer-1.webp",
+     "sm": "/img/p/20-litre-commercial-double-deep-fryer-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 7,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "10-litre-each-double-deep-fryer",
+   "slug": "10-litre-each-double-deep-fryer",
+   "name": "10 litre each double deep fryer",
+   "category": "deep-fryers",
+   "status": "published",
+   "featured": false,
+   "description": "Single and double deep fryers for chips, chicken, plantain and other fried snacks at commercial volume.",
+   "condition": "",
+   "price": 150000,
+   "specs": [
+    [
+     "Capacity",
+     "10 litres per tank"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/10-litre-each-double-deep-fryer-1.webp",
+     "sm": "/img/p/10-litre-each-double-deep-fryer-1-sm.webp",
+     "kind": "studio"
+    },
+    {
+     "src": "/img/p/10-litre-each-double-deep-fryer-2.webp",
+     "sm": "/img/p/10-litre-each-double-deep-fryer-2-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 8,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "2-5l-commercial-electric-smoothie-blender",
+   "slug": "2-5l-commercial-electric-smoothie-blender",
+   "name": "2.5L commercial electric smoothie blender",
+   "category": "blenders",
+   "status": "published",
+   "featured": false,
+   "description": "Heavy-duty blenders for smoothies, juices, sauces and crushed ice, built for continuous commercial use.",
+   "condition": "",
+   "price": 64000,
+   "specs": [
+    [
+     "Capacity",
+     "2.5 litres"
+    ],
+    [
+     "Power source",
+     "Electric"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/2-5l-commercial-electric-smoothie-blender-1.webp",
+     "sm": "/img/p/2-5l-commercial-electric-smoothie-blender-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 9,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "2-7l-commercial-vacuum-blender-juicer",
+   "slug": "2-7l-commercial-vacuum-blender-juicer",
+   "name": "2.7L commercial vacuum blender juicer",
+   "category": "blenders",
+   "status": "published",
+   "featured": false,
+   "description": "Heavy-duty blenders for smoothies, juices, sauces and crushed ice, built for continuous commercial use.",
+   "condition": "",
+   "price": 85000,
+   "specs": [
+    [
+     "Capacity",
+     "2.7 litres"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/2-7l-commercial-vacuum-blender-juicer-1.webp",
+     "sm": "/img/p/2-7l-commercial-vacuum-blender-juicer-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 10,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "2200w-high-performance-commercial-blender",
+   "slug": "2200w-high-performance-commercial-blender",
+   "name": "2200W high performance commercial blender",
+   "category": "blenders",
+   "status": "published",
+   "featured": true,
+   "description": "Heavy-duty blenders for smoothies, juices, sauces and crushed ice, built for continuous commercial use.",
+   "condition": "",
+   "price": 150000,
+   "specs": [
+    [
+     "Power",
+     "2200 W"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/2200w-high-performance-commercial-blender-1.webp",
+     "sm": "/img/p/2200w-high-performance-commercial-blender-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 11,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "3-9l-industrial-smoothie-blender",
+   "slug": "3-9l-industrial-smoothie-blender",
+   "name": "3.9L industrial smoothie blender",
+   "category": "blenders",
+   "status": "published",
+   "featured": false,
+   "description": "Heavy-duty blenders for smoothies, juices, sauces and crushed ice, built for continuous commercial use.",
+   "condition": "",
+   "price": 85000,
+   "specs": [
+    [
+     "Capacity",
+     "3.9 litres"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/3-9l-industrial-smoothie-blender-1.webp",
+     "sm": "/img/p/3-9l-industrial-smoothie-blender-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 12,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "2200w-large-capacity-commercial-blender",
+   "slug": "2200w-large-capacity-commercial-blender",
+   "name": "2200W large capacity commercial blender",
+   "category": "blenders",
+   "status": "published",
+   "featured": false,
+   "description": "Heavy-duty blenders for smoothies, juices, sauces and crushed ice, built for continuous commercial use.",
+   "condition": "",
+   "price": 150000,
+   "specs": [
+    [
+     "Power",
+     "2200 W"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/2200w-large-capacity-commercial-blender-1.webp",
+     "sm": "/img/p/2200w-large-capacity-commercial-blender-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 13,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "professional-1200w-kitchen-electric-blender",
+   "slug": "professional-1200w-kitchen-electric-blender",
+   "name": "Professional 1200W kitchen electric blender",
+   "category": "blenders",
+   "status": "published",
+   "featured": false,
+   "description": "Heavy-duty blenders for smoothies, juices, sauces and crushed ice, built for continuous commercial use.",
+   "condition": "",
+   "price": 35000,
+   "specs": [
+    [
+     "Power",
+     "1200 W"
+    ],
+    [
+     "Power source",
+     "Electric"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/professional-1200w-kitchen-electric-blender-1.webp",
+     "sm": "/img/p/professional-1200w-kitchen-electric-blender-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 14,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "industrial-meat-mincer",
+   "slug": "industrial-meat-mincer",
+   "name": "Industrial meat mincer",
+   "category": "grinders-and-cutters",
+   "status": "published",
+   "featured": false,
+   "description": "Meat mincers, potato and chips cutters, and vegetable cutters for kitchens and food processors.",
+   "condition": "",
+   "price": 64000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/industrial-meat-mincer-1.webp",
+     "sm": "/img/p/industrial-meat-mincer-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 15,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "compact-meat-mincer",
+   "slug": "compact-meat-mincer",
+   "name": "Compact meat mincer",
+   "category": "grinders-and-cutters",
+   "status": "published",
+   "featured": false,
+   "description": "Meat mincers, potato and chips cutters, and vegetable cutters for kitchens and food processors.",
+   "condition": "",
+   "price": null,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/compact-meat-mincer-1.webp",
+     "sm": "/img/p/compact-meat-mincer-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 16,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "vevor-potato-cutter",
+   "slug": "vevor-potato-cutter",
+   "name": "Vevor potato cutter",
+   "category": "grinders-and-cutters",
+   "status": "published",
+   "featured": false,
+   "description": "Meat mincers, potato and chips cutters, and vegetable cutters for kitchens and food processors.",
+   "condition": "",
+   "price": 64000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/vevor-potato-cutter-1.webp",
+     "sm": "/img/p/vevor-potato-cutter-1-sm.webp",
+     "kind": "studio"
+    },
+    {
+     "src": "/img/p/vevor-potato-cutter-2.webp",
+     "sm": "/img/p/vevor-potato-cutter-2-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 17,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "vertical-manual-french-fries-cutter",
+   "slug": "vertical-manual-french-fries-cutter",
+   "name": "Vertical manual French fries cutter",
+   "category": "grinders-and-cutters",
+   "status": "published",
+   "featured": false,
+   "description": "Meat mincers, potato and chips cutters, and vegetable cutters for kitchens and food processors.",
+   "condition": "",
+   "price": 64000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/vertical-manual-french-fries-cutter-1.webp",
+     "sm": "/img/p/vertical-manual-french-fries-cutter-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 18,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "vertical-fruit-and-vegetable-cutter",
+   "slug": "vertical-fruit-and-vegetable-cutter",
+   "name": "Vertical fruit and vegetable cutter",
+   "category": "grinders-and-cutters",
+   "status": "published",
+   "featured": false,
+   "description": "Meat mincers, potato and chips cutters, and vegetable cutters for kitchens and food processors.",
+   "condition": "",
+   "price": null,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/vertical-fruit-and-vegetable-cutter-1.webp",
+     "sm": "/img/p/vertical-fruit-and-vegetable-cutter-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 19,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "auto-defrost-upright-swing-glass-door-display-cooler",
+   "slug": "auto-defrost-upright-swing-glass-door-display-cooler",
+   "name": "Auto defrost upright swing glass door display cooler",
+   "category": "fridges-and-showcases",
+   "status": "published",
+   "featured": true,
+   "description": "Glass-door coolers, display freezers, cake chillers and snack warmers that show products and keep them at the right temperature.",
+   "condition": "",
+   "price": 64000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/auto-defrost-upright-swing-glass-door-display-cooler-1.webp",
+     "sm": "/img/p/auto-defrost-upright-swing-glass-door-display-cooler-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 20,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "single-glass-door-display-cooler",
+   "slug": "single-glass-door-display-cooler",
+   "name": "Single glass door display cooler",
+   "category": "fridges-and-showcases",
+   "status": "published",
+   "featured": false,
+   "description": "Glass-door coolers, display freezers, cake chillers and snack warmers that show products and keep them at the right temperature.",
+   "condition": "",
+   "price": 85000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/single-glass-door-display-cooler-1.webp",
+     "sm": "/img/p/single-glass-door-display-cooler-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 21,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "ice-cream-display-freezer-uk-used",
+   "slug": "ice-cream-display-freezer-uk-used",
+   "name": "Ice cream display freezer (UK-used)",
+   "category": "fridges-and-showcases",
+   "status": "published",
+   "featured": false,
+   "description": "Glass-door coolers, display freezers, cake chillers and snack warmers that show products and keep them at the right temperature. This unit is UK-used.",
+   "condition": "UK-used",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/ice-cream-display-freezer-uk-used-1.webp",
+     "sm": "/img/p/ice-cream-display-freezer-uk-used-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 22,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "ice-cream-display-freezer",
+   "slug": "ice-cream-display-freezer",
+   "name": "Ice cream display freezer",
+   "category": "fridges-and-showcases",
+   "status": "published",
+   "featured": false,
+   "description": "Glass-door coolers, display freezers, cake chillers and snack warmers that show products and keep them at the right temperature.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/ice-cream-display-freezer-1.webp",
+     "sm": "/img/p/ice-cream-display-freezer-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 23,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "standing-display-drink-and-beverage-freezer",
+   "slug": "standing-display-drink-and-beverage-freezer",
+   "name": "Standing display drink and beverage freezer",
+   "category": "fridges-and-showcases",
+   "status": "published",
+   "featured": false,
+   "description": "Glass-door coolers, display freezers, cake chillers and snack warmers that show products and keep them at the right temperature.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/standing-display-drink-and-beverage-freezer-1.webp",
+     "sm": "/img/p/standing-display-drink-and-beverage-freezer-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 24,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "snacks-display-warmer",
+   "slug": "snacks-display-warmer",
+   "name": "Snacks display warmer",
+   "category": "fridges-and-showcases",
+   "status": "published",
+   "featured": false,
+   "description": "Glass-door coolers, display freezers, cake chillers and snack warmers that show products and keep them at the right temperature.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/snacks-display-warmer-1.webp",
+     "sm": "/img/p/snacks-display-warmer-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 25,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "cakes-display-chiller",
+   "slug": "cakes-display-chiller",
+   "name": "Cakes display chiller",
+   "category": "fridges-and-showcases",
+   "status": "published",
+   "featured": false,
+   "description": "Glass-door coolers, display freezers, cake chillers and snack warmers that show products and keep them at the right temperature.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/cakes-display-chiller-1.webp",
+     "sm": "/img/p/cakes-display-chiller-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 26,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "stainless-steel-buffet-pot-set",
+   "slug": "stainless-steel-buffet-pot-set",
+   "name": "Stainless steel buffet pot set",
+   "category": "buffet-and-stainless-steel",
+   "status": "published",
+   "featured": false,
+   "description": "Chafing dishes, food warmers, trolleys and stainless steel workbenches for catering, hotels and kitchens.",
+   "condition": "",
+   "price": 64000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/stainless-steel-buffet-pot-set-1.webp",
+     "sm": "/img/p/stainless-steel-buffet-pot-set-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 27,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "13-plate-food-display-warmer",
+   "slug": "13-plate-food-display-warmer",
+   "name": "13 plate food display warmer",
+   "category": "buffet-and-stainless-steel",
+   "status": "published",
+   "featured": false,
+   "description": "Chafing dishes, food warmers, trolleys and stainless steel workbenches for catering, hotels and kitchens.",
+   "condition": "",
+   "price": 85000,
+   "specs": [
+    [
+     "Plates",
+     "13"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/13-plate-food-display-warmer-1.webp",
+     "sm": "/img/p/13-plate-food-display-warmer-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 28,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "food-trolley",
+   "slug": "food-trolley",
+   "name": "Food trolley",
+   "category": "buffet-and-stainless-steel",
+   "status": "published",
+   "featured": false,
+   "description": "Chafing dishes, food warmers, trolleys and stainless steel workbenches for catering, hotels and kitchens.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/food-trolley-1.webp",
+     "sm": "/img/p/food-trolley-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 29,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "stainless-steel-workbench",
+   "slug": "stainless-steel-workbench",
+   "name": "Stainless steel workbench",
+   "category": "buffet-and-stainless-steel",
+   "status": "published",
+   "featured": false,
+   "description": "Chafing dishes, food warmers, trolleys and stainless steel workbenches for catering, hotels and kitchens.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/stainless-steel-workbench-1.webp",
+     "sm": "/img/p/stainless-steel-workbench-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 30,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "2-deck-6-tray-industrial-oven",
+   "slug": "2-deck-6-tray-industrial-oven",
+   "name": "2 deck 6 tray industrial oven",
+   "category": "ovens",
+   "status": "published",
+   "featured": false,
+   "description": "Deck ovens for bread, cakes, pastries and snacks, from small bakeries to production bakeries.",
+   "condition": "",
+   "price": 64000,
+   "specs": [
+    [
+     "Decks",
+     "2"
+    ],
+    [
+     "Trays",
+     "6"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/2-deck-6-tray-industrial-oven-1.webp",
+     "sm": "/img/p/2-deck-6-tray-industrial-oven-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 31,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "3-deck-6-tray-industrial-oven",
+   "slug": "3-deck-6-tray-industrial-oven",
+   "name": "3 deck 6 tray industrial oven",
+   "category": "ovens",
+   "status": "published",
+   "featured": true,
+   "description": "Deck ovens for bread, cakes, pastries and snacks, from small bakeries to production bakeries.",
+   "condition": "",
+   "price": 150000,
+   "specs": [
+    [
+     "Decks",
+     "3"
+    ],
+    [
+     "Trays",
+     "6"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/3-deck-6-tray-industrial-oven-1.webp",
+     "sm": "/img/p/3-deck-6-tray-industrial-oven-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 32,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "3-deck-9-tray-industrial-oven",
+   "slug": "3-deck-9-tray-industrial-oven",
+   "name": "3 deck 9 tray industrial oven",
+   "category": "ovens",
+   "status": "published",
+   "featured": false,
+   "description": "Deck ovens for bread, cakes, pastries and snacks, from small bakeries to production bakeries.",
+   "condition": "",
+   "price": 700000,
+   "specs": [
+    [
+     "Decks",
+     "3"
+    ],
+    [
+     "Trays",
+     "9"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/3-deck-9-tray-industrial-oven-1.webp",
+     "sm": "/img/p/3-deck-9-tray-industrial-oven-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 33,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "heavy-duty-dough-mixer",
+   "slug": "heavy-duty-dough-mixer",
+   "name": "Heavy duty dough mixer",
+   "category": "mixers",
+   "status": "published",
+   "featured": false,
+   "description": "Planetary and spiral mixers for dough, cake batter and cream, in sizes from small shops to industrial bakeries.",
+   "condition": "",
+   "price": 64000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/heavy-duty-dough-mixer-1.webp",
+     "sm": "/img/p/heavy-duty-dough-mixer-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 34,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "cake-cream-mixing-machine",
+   "slug": "cake-cream-mixing-machine",
+   "name": "Cake cream mixing machine",
+   "category": "mixers",
+   "status": "published",
+   "featured": false,
+   "description": "Planetary and spiral mixers for dough, cake batter and cream, in sizes from small shops to industrial bakeries.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/cake-cream-mixing-machine-1.webp",
+     "sm": "/img/p/cake-cream-mixing-machine-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 35,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "10kg-industrial-dough-mixer",
+   "slug": "10kg-industrial-dough-mixer",
+   "name": "10kg industrial dough mixer",
+   "category": "mixers",
+   "status": "published",
+   "featured": true,
+   "description": "Planetary and spiral mixers for dough, cake batter and cream, in sizes from small shops to industrial bakeries.",
+   "condition": "",
+   "price": 150000,
+   "specs": [
+    [
+     "Capacity",
+     "10 kg"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/10kg-industrial-dough-mixer-1.webp",
+     "sm": "/img/p/10kg-industrial-dough-mixer-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 36,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "standing-industrial-dough-mixer",
+   "slug": "standing-industrial-dough-mixer",
+   "name": "Standing industrial dough mixer",
+   "category": "mixers",
+   "status": "published",
+   "featured": false,
+   "description": "Planetary and spiral mixers for dough, cake batter and cream, in sizes from small shops to industrial bakeries.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/standing-industrial-dough-mixer-1.webp",
+     "sm": "/img/p/standing-industrial-dough-mixer-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 37,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "commercial-dough-mixer",
+   "slug": "commercial-dough-mixer",
+   "name": "Commercial dough mixer",
+   "category": "mixers",
+   "status": "published",
+   "featured": false,
+   "description": "Planetary and spiral mixers for dough, cake batter and cream, in sizes from small shops to industrial bakeries.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/commercial-dough-mixer-1.webp",
+     "sm": "/img/p/commercial-dough-mixer-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 38,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "manual-dough-mixer",
+   "slug": "manual-dough-mixer",
+   "name": "Manual dough mixer",
+   "category": "mixers",
+   "status": "published",
+   "featured": false,
+   "description": "Planetary and spiral mixers for dough, cake batter and cream, in sizes from small shops to industrial bakeries.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/manual-dough-mixer-1.webp",
+     "sm": "/img/p/manual-dough-mixer-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 39,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "industrial-bread-slicer",
+   "slug": "industrial-bread-slicer",
+   "name": "Industrial bread slicer",
+   "category": "bakery-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Dough dividers, dough sheeters and bread slicers that speed up repeat bakery work and keep portions consistent.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/industrial-bread-slicer-1.webp",
+     "sm": "/img/p/industrial-bread-slicer-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 40,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "industrial-dough-divider",
+   "slug": "industrial-dough-divider",
+   "name": "Industrial dough divider",
+   "category": "bakery-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Dough dividers, dough sheeters and bread slicers that speed up repeat bakery work and keep portions consistent.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/industrial-dough-divider-1.webp",
+     "sm": "/img/p/industrial-dough-divider-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 41,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "large-industrial-dough-divider",
+   "slug": "large-industrial-dough-divider",
+   "name": "Large industrial dough divider",
+   "category": "bakery-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Dough dividers, dough sheeters and bread slicers that speed up repeat bakery work and keep portions consistent.",
+   "condition": "",
+   "price": null,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/large-industrial-dough-divider-1.webp",
+     "sm": "/img/p/large-industrial-dough-divider-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 42,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "manual-dough-sheeter-and-noodle-cutter",
+   "slug": "manual-dough-sheeter-and-noodle-cutter",
+   "name": "Manual dough sheeter and noodle cutter",
+   "category": "bakery-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Dough dividers, dough sheeters and bread slicers that speed up repeat bakery work and keep portions consistent.",
+   "condition": "",
+   "price": null,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/manual-dough-sheeter-and-noodle-cutter-1.webp",
+     "sm": "/img/p/manual-dough-sheeter-and-noodle-cutter-1-sm.webp",
+     "kind": "scene"
+    },
+    {
+     "src": "/img/p/manual-dough-sheeter-and-noodle-cutter-2.webp",
+     "sm": "/img/p/manual-dough-sheeter-and-noodle-cutter-2-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 43,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "3-nozzle-commercial-ice-cream-machine",
+   "slug": "3-nozzle-commercial-ice-cream-machine",
+   "name": "3 nozzle commercial ice cream machine",
+   "category": "ice-cream-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Soft-serve, batch and roll ice cream machines for shops, cafes, events and street vendors.",
+   "condition": "",
+   "price": 64000,
+   "specs": [
+    [
+     "Nozzles",
+     "3"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/3-nozzle-commercial-ice-cream-machine-1.webp",
+     "sm": "/img/p/3-nozzle-commercial-ice-cream-machine-1-sm.webp",
+     "kind": "scene"
+    },
+    {
+     "src": "/img/p/3-nozzle-commercial-ice-cream-machine-2.webp",
+     "sm": "/img/p/3-nozzle-commercial-ice-cream-machine-2-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 44,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "standing-3-nozzle-ice-cream-machine",
+   "slug": "standing-3-nozzle-ice-cream-machine",
+   "name": "Standing 3 nozzle ice cream machine",
+   "category": "ice-cream-machines",
+   "status": "published",
+   "featured": true,
+   "description": "Soft-serve, batch and roll ice cream machines for shops, cafes, events and street vendors.",
+   "condition": "",
+   "price": 150000,
+   "specs": [
+    [
+     "Nozzles",
+     "3"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/standing-3-nozzle-ice-cream-machine-1.webp",
+     "sm": "/img/p/standing-3-nozzle-ice-cream-machine-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 45,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "pink-3-nozzle-commercial-ice-cream-machine",
+   "slug": "pink-3-nozzle-commercial-ice-cream-machine",
+   "name": "Pink 3 nozzle commercial ice cream machine",
+   "category": "ice-cream-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Soft-serve, batch and roll ice cream machines for shops, cafes, events and street vendors.",
+   "condition": "",
+   "price": 150000,
+   "specs": [
+    [
+     "Nozzles",
+     "3"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/pink-3-nozzle-commercial-ice-cream-machine-1.webp",
+     "sm": "/img/p/pink-3-nozzle-commercial-ice-cream-machine-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 46,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "batch-ice-cream-machine",
+   "slug": "batch-ice-cream-machine",
+   "name": "Batch ice cream machine",
+   "category": "ice-cream-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Soft-serve, batch and roll ice cream machines for shops, cafes, events and street vendors.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/batch-ice-cream-machine-1.webp",
+     "sm": "/img/p/batch-ice-cream-machine-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 47,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "single-round-pan-ice-cream-machine",
+   "slug": "single-round-pan-ice-cream-machine",
+   "name": "Single round pan ice cream machine",
+   "category": "ice-cream-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Soft-serve, batch and roll ice cream machines for shops, cafes, events and street vendors.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/single-round-pan-ice-cream-machine-1.webp",
+     "sm": "/img/p/single-round-pan-ice-cream-machine-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 48,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "commercial-juice-extractor",
+   "slug": "commercial-juice-extractor",
+   "name": "Commercial juice extractor",
+   "category": "juicers-and-slush",
+   "status": "published",
+   "featured": false,
+   "description": "Orange juicers, juice extractors, sugar cane extractors and slush machines for juice bars and drink businesses.",
+   "condition": "",
+   "price": 64000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/commercial-juice-extractor-1.webp",
+     "sm": "/img/p/commercial-juice-extractor-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 49,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "automatic-orange-juicer",
+   "slug": "automatic-orange-juicer",
+   "name": "Automatic orange juicer",
+   "category": "juicers-and-slush",
+   "status": "published",
+   "featured": false,
+   "description": "Orange juicers, juice extractors, sugar cane extractors and slush machines for juice bars and drink businesses.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/automatic-orange-juicer-1.webp",
+     "sm": "/img/p/automatic-orange-juicer-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 50,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "10kg-juice-extractor",
+   "slug": "10kg-juice-extractor",
+   "name": "10kg juice extractor",
+   "category": "juicers-and-slush",
+   "status": "published",
+   "featured": false,
+   "description": "Orange juicers, juice extractors, sugar cane extractors and slush machines for juice bars and drink businesses.",
+   "condition": "",
+   "price": 150000,
+   "specs": [
+    [
+     "Capacity",
+     "10 kg"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/10kg-juice-extractor-1.webp",
+     "sm": "/img/p/10kg-juice-extractor-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 51,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "industrial-juice-blender-30-l",
+   "slug": "industrial-juice-blender-30-l",
+   "name": "Industrial juice blender (30 L)",
+   "category": "juicers-and-slush",
+   "status": "published",
+   "featured": false,
+   "description": "Orange juicers, juice extractors, sugar cane extractors and slush machines for juice bars and drink businesses.",
+   "condition": "",
+   "price": 150000,
+   "specs": [
+    [
+     "Capacity",
+     "30 litres"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/industrial-juice-blender-30-l-1.webp",
+     "sm": "/img/p/industrial-juice-blender-30-l-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 52,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "ice-slush-machine-2-flavours",
+   "slug": "ice-slush-machine-2-flavours",
+   "name": "Ice slush machine (2 flavours)",
+   "category": "juicers-and-slush",
+   "status": "published",
+   "featured": false,
+   "description": "Orange juicers, juice extractors, sugar cane extractors and slush machines for juice bars and drink businesses.",
+   "condition": "",
+   "price": 150000,
+   "specs": [
+    [
+     "Flavours",
+     "2"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/p/ice-slush-machine-2-flavours-1.webp",
+     "sm": "/img/p/ice-slush-machine-2-flavours-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 53,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "sugar-cane-juice-extractor",
+   "slug": "sugar-cane-juice-extractor",
+   "name": "Sugar cane juice extractor",
+   "category": "juicers-and-slush",
+   "status": "published",
+   "featured": false,
+   "description": "Orange juicers, juice extractors, sugar cane extractors and slush machines for juice bars and drink businesses.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/sugar-cane-juice-extractor-1.webp",
+     "sm": "/img/p/sugar-cane-juice-extractor-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 54,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "pink-coated-cotton-candy-machine",
+   "slug": "pink-coated-cotton-candy-machine",
+   "name": "Pink coated cotton candy machine",
+   "category": "snack-machines",
+   "status": "published",
+   "featured": true,
+   "description": "Popcorn, cotton candy, waffle, plantain chip and peanut coating machines for snack and street food businesses.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/pink-coated-cotton-candy-machine-1.webp",
+     "sm": "/img/p/pink-coated-cotton-candy-machine-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 55,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "popcorn-machine",
+   "slug": "popcorn-machine",
+   "name": "Popcorn machine",
+   "category": "snack-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Popcorn, cotton candy, waffle, plantain chip and peanut coating machines for snack and street food businesses.",
+   "condition": "",
+   "price": null,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/popcorn-machine-1.webp",
+     "sm": "/img/p/popcorn-machine-1-sm.webp",
+     "kind": "scene"
+    },
+    {
+     "src": "/img/p/popcorn-machine-2.webp",
+     "sm": "/img/p/popcorn-machine-2-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 56,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "commercial-waffle-maker",
+   "slug": "commercial-waffle-maker",
+   "name": "Commercial waffle maker",
+   "category": "snack-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Popcorn, cotton candy, waffle, plantain chip and peanut coating machines for snack and street food businesses.",
+   "condition": "",
+   "price": 64000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/commercial-waffle-maker-1.webp",
+     "sm": "/img/p/commercial-waffle-maker-1-sm.webp",
+     "kind": "studio"
+    },
+    {
+     "src": "/img/p/commercial-waffle-maker-2.webp",
+     "sm": "/img/p/commercial-waffle-maker-2-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 57,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "plantain-chip-making-machine",
+   "slug": "plantain-chip-making-machine",
+   "name": "Plantain chip making machine",
+   "category": "snack-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Popcorn, cotton candy, waffle, plantain chip and peanut coating machines for snack and street food businesses.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/plantain-chip-making-machine-1.webp",
+     "sm": "/img/p/plantain-chip-making-machine-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 58,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "peanut-coating-machine",
+   "slug": "peanut-coating-machine",
+   "name": "Peanut coating machine",
+   "category": "snack-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Popcorn, cotton candy, waffle, plantain chip and peanut coating machines for snack and street food businesses.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/peanut-coating-machine-1.webp",
+     "sm": "/img/p/peanut-coating-machine-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 59,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "vertical-continuous-band-sealer",
+   "slug": "vertical-continuous-band-sealer",
+   "name": "Vertical continuous band sealer",
+   "category": "packaging-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Sealers, fillers, labellers, cappers and coding printers for packaged food and drink products.",
+   "condition": "",
+   "price": 64000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/vertical-continuous-band-sealer-1.webp",
+     "sm": "/img/p/vertical-continuous-band-sealer-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 60,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "heavy-duty-continuous-band-sealing-machine",
+   "slug": "heavy-duty-continuous-band-sealing-machine",
+   "name": "Heavy duty continuous band sealing machine",
+   "category": "packaging-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Sealers, fillers, labellers, cappers and coding printers for packaged food and drink products.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/heavy-duty-continuous-band-sealing-machine-1.webp",
+     "sm": "/img/p/heavy-duty-continuous-band-sealing-machine-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 61,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "round-semi-automatic-labelling-machine",
+   "slug": "round-semi-automatic-labelling-machine",
+   "name": "Round semi-automatic labelling machine",
+   "category": "packaging-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Sealers, fillers, labellers, cappers and coding printers for packaged food and drink products.",
+   "condition": "",
+   "price": 85000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/round-semi-automatic-labelling-machine-1.webp",
+     "sm": "/img/p/round-semi-automatic-labelling-machine-1-sm.webp",
+     "kind": "scene"
+    },
+    {
+     "src": "/img/p/round-semi-automatic-labelling-machine-2.webp",
+     "sm": "/img/p/round-semi-automatic-labelling-machine-2-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 62,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "granule-filling-machine",
+   "slug": "granule-filling-machine",
+   "name": "Granule filling machine",
+   "category": "packaging-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Sealers, fillers, labellers, cappers and coding printers for packaged food and drink products.",
+   "condition": "",
+   "price": 64000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/granule-filling-machine-1.webp",
+     "sm": "/img/p/granule-filling-machine-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 63,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "film-sealing-wrapping-machine",
+   "slug": "film-sealing-wrapping-machine",
+   "name": "Film sealing wrapping machine",
+   "category": "packaging-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Sealers, fillers, labellers, cappers and coding printers for packaged food and drink products.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/film-sealing-wrapping-machine-1.webp",
+     "sm": "/img/p/film-sealing-wrapping-machine-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 64,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "plastic-food-wrapping-machine",
+   "slug": "plastic-food-wrapping-machine",
+   "name": "Plastic food wrapping machine",
+   "category": "packaging-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Sealers, fillers, labellers, cappers and coding printers for packaged food and drink products.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/plastic-food-wrapping-machine-1.webp",
+     "sm": "/img/p/plastic-food-wrapping-machine-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 65,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "industrial-inkjet-batch-coding-printer",
+   "slug": "industrial-inkjet-batch-coding-printer",
+   "name": "Industrial inkjet batch coding printer",
+   "category": "packaging-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Sealers, fillers, labellers, cappers and coding printers for packaged food and drink products.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/industrial-inkjet-batch-coding-printer-1.webp",
+     "sm": "/img/p/industrial-inkjet-batch-coding-printer-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 66,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "industrial-bottle-capping-machine",
+   "slug": "industrial-bottle-capping-machine",
+   "name": "Industrial bottle capping machine",
+   "category": "packaging-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Sealers, fillers, labellers, cappers and coding printers for packaged food and drink products.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/industrial-bottle-capping-machine-1.webp",
+     "sm": "/img/p/industrial-bottle-capping-machine-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 67,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "industrial-sachet-water-packing-machine",
+   "slug": "industrial-sachet-water-packing-machine",
+   "name": "Industrial sachet water packing machine",
+   "category": "packaging-machines",
+   "status": "published",
+   "featured": true,
+   "description": "Sealers, fillers, labellers, cappers and coding printers for packaged food and drink products.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/industrial-sachet-water-packing-machine-1.webp",
+     "sm": "/img/p/industrial-sachet-water-packing-machine-1-sm.webp",
+     "kind": "scene"
+    },
+    {
+     "src": "/img/p/industrial-sachet-water-packing-machine-2.webp",
+     "sm": "/img/p/industrial-sachet-water-packing-machine-2-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 68,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "heavy-duty-air-compressor",
+   "slug": "heavy-duty-air-compressor",
+   "name": "Heavy duty air compressor",
+   "category": "industrial-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Air compressors, dehydrators, oil extractors and grinders for small and medium factories and workshops.",
+   "condition": "",
+   "price": 64000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/heavy-duty-air-compressor-1.webp",
+     "sm": "/img/p/heavy-duty-air-compressor-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 69,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "stainless-steel-dehydrating-machine",
+   "slug": "stainless-steel-dehydrating-machine",
+   "name": "Stainless steel dehydrating machine",
+   "category": "industrial-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Air compressors, dehydrators, oil extractors and grinders for small and medium factories and workshops.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/stainless-steel-dehydrating-machine-1.webp",
+     "sm": "/img/p/stainless-steel-dehydrating-machine-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 70,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "oil-extractor",
+   "slug": "oil-extractor",
+   "name": "Oil extractor",
+   "category": "industrial-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Air compressors, dehydrators, oil extractors and grinders for small and medium factories and workshops.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/oil-extractor-1.webp",
+     "sm": "/img/p/oil-extractor-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 71,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "industrial-grinder",
+   "slug": "industrial-grinder",
+   "name": "Industrial grinder",
+   "category": "industrial-machines",
+   "status": "published",
+   "featured": false,
+   "description": "Air compressors, dehydrators, oil extractors and grinders for small and medium factories and workshops.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/industrial-grinder-1.webp",
+     "sm": "/img/p/industrial-grinder-1-sm.webp",
+     "kind": "scene"
+    },
+    {
+     "src": "/img/p/industrial-grinder-2.webp",
+     "sm": "/img/p/industrial-grinder-2-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 72,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "supermarket-display-shelf",
+   "slug": "supermarket-display-shelf",
+   "name": "Supermarket display shelf",
+   "category": "supermarket-equipment",
+   "status": "published",
+   "featured": false,
+   "description": "Display shelves, shopping trolleys and digital scales for supermarkets, minimarts and retail shops.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/supermarket-display-shelf-1.webp",
+     "sm": "/img/p/supermarket-display-shelf-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 73,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "supermarket-shopping-trolley",
+   "slug": "supermarket-shopping-trolley",
+   "name": "Supermarket shopping trolley",
+   "category": "supermarket-equipment",
+   "status": "published",
+   "featured": false,
+   "description": "Display shelves, shopping trolleys and digital scales for supermarkets, minimarts and retail shops.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/supermarket-shopping-trolley-1.webp",
+     "sm": "/img/p/supermarket-shopping-trolley-1-sm.webp",
+     "kind": "studio"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 74,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  },
+  {
+   "id": "digital-scale",
+   "slug": "digital-scale",
+   "name": "Digital scale",
+   "category": "supermarket-equipment",
+   "status": "published",
+   "featured": false,
+   "description": "Display shelves, shopping trolleys and digital scales for supermarkets, minimarts and retail shops.",
+   "condition": "",
+   "price": 150000,
+   "specs": [],
+   "images": [
+    {
+     "src": "/img/p/digital-scale-1.webp",
+     "sm": "/img/p/digital-scale-1-sm.webp",
+     "kind": "scene"
+    }
+   ],
+   "tags": [],
+   "seoTitle": "",
+   "seoDescription": "",
+   "order": 75,
+   "createdAt": "2026-12-19T13:40:46.995Z",
+   "updatedAt": "2026-12-19T13:40:46.995Z"
+  }
+ ]
+}

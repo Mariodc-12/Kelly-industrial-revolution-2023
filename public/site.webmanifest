@@ -1,0 +1,20 @@
+{
+  "name": "Kelly Industrial Revolution",
+  "short_name": "Kelly Industrial",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b2417",
+  "theme_color": "#0b2417",
+  "icons": [
+    {
+      "src": "/img/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/brand/logo-mark.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

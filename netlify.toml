@@ -1,0 +1,178 @@
+[build]
+  publish = "public"
+  command = "node build.mjs"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+# Old site URLs keep working
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/inventory.html"
+  to = "/inventory/"
+  status = 301
+[[redirects]]
+  from = "/about.html"
+  to = "/about/"
+  status = 301
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact/"
+  status = 301
+[[redirects]]
+  from = "/html/contact.html"
+  to = "/contact/"
+  status = 301
+[[redirects]]
+  from = "/list"
+  to = "/enquiry/"
+  status = 301
+[[redirects]]
+  from = "/category1.html"
+  to = "/category/blenders/"
+  status = 301
+[[redirects]]
+  from = "/category2.html"
+  to = "/category/cookers-and-grills/"
+  status = 301
+[[redirects]]
+  from = "/category3.html"
+  to = "/category/packaging-machines/"
+  status = 301
+[[redirects]]
+  from = "/category4.html"
+  to = "/category/buffet-and-stainless-steel/"
+  status = 301
+[[redirects]]
+  from = "/category5.html"
+  to = "/category/fridges-and-showcases/"
+  status = 301
+[[redirects]]
+  from = "/category6.html"
+  to = "/category/mixers/"
+  status = 301
+[[redirects]]
+  from = "/category7.html"
+  to = "/category/ice-cream-machines/"
+  status = 301
+[[redirects]]
+  from = "/category8.html"
+  to = "/category/juicers-and-slush/"
+  status = 301
+[[redirects]]
+  from = "/category9.html"
+  to = "/category/industrial-machines/"
+  status = 301
+[[redirects]]
+  from = "/category10.html"
+  to = "/category/deep-fryers/"
+  status = 301
+[[redirects]]
+  from = "/category11.html"
+  to = "/category/ovens/"
+  status = 301
+[[redirects]]
+  from = "/category12.html"
+  to = "/shop/"
+  status = 301
+[[redirects]]
+  from = "/description1.html"
+  to = "/product/cake-cream-mixing-machine/"
+  status = 301
+[[redirects]]
+  from = "/description2.html"
+  to = "/product/10kg-industrial-dough-mixer/"
+  status = 301
+[[redirects]]
+  from = "/description3.html"
+  to = "/product/automatic-orange-juicer/"
+  status = 301
+[[redirects]]
+  from = "/description4.html"
+  to = "/product/commercial-juice-extractor/"
+  status = 301
+[[redirects]]
+  from = "/description5.html"
+  to = "/product/industrial-sachet-water-packing-machine/"
+  status = 301
+[[redirects]]
+  from = "/description6.html"
+  to = "/product/granule-filling-machine/"
+  status = 301
+[[redirects]]
+  from = "/description7.html"
+  to = "/product/industrial-bottle-capping-machine/"
+  status = 301
+[[redirects]]
+  from = "/description8.html"
+  to = "/product/industrial-grinder/"
+  status = 301
+[[redirects]]
+  from = "/description9.html"
+  to = "/product/heavy-duty-air-compressor/"
+  status = 301
+[[redirects]]
+  from = "/description10.html"
+  to = "/product/sugar-cane-juice-extractor/"
+  status = 301
+[[redirects]]
+  from = "/description11.html"
+  to = "/product/vevor-potato-cutter/"
+  status = 301
+[[redirects]]
+  from = "/description12.html"
+  to = "/product/vertical-manual-french-fries-cutter/"
+  status = 301
+[[redirects]]
+  from = "/description13.html"
+  to = "/product/commercial-waffle-maker/"
+  status = 301
+[[redirects]]
+  from = "/description14.html"
+  to = "/product/industrial-meat-mincer/"
+  status = 301
