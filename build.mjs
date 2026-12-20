@@ -13,6 +13,7 @@ import { deriveSpecs, slugify } from './lib/shared.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, 'public');
+const videoSet = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/videos.json'), 'utf8')));
 const TODAY = new Date().toISOString().slice(0, 10);
 const YEAR = new Date().getFullYear();
 
@@ -530,6 +531,7 @@ for (const p of products) {
   </div>
 </div>
 <div class="pp-sections">
+  ${videoSet.has(p.slug) && fs.existsSync(path.join(OUT, `vid/${p.slug}.mp4`)) ? `<section class="pp-video"><h2>See it working</h2><video controls playsinline preload="none" ${im[0] ? `poster="${im[0].src}"` : ''} aria-label="${esc(p.name)} video"><source src="/vid/${p.slug}.mp4" type="video/mp4"></video></section>` : ''}
   <section><h2>Specifications</h2><table class="spec-t"><tbody>${table.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></section>
   <section><h2>About this equipment</h2><p>${esc(c.about || c.blurb)}</p>${c.uses?.length ? `<h3>Commonly used by</h3><ul class="tags">${c.uses.map((u) => `<li>${esc(u)}</li>`).join('')}</ul>` : ''}<p>Need the exact dimensions, voltage or a different capacity? <a href="${wa(waText(p))}" target="_blank" rel="noopener">Ask us on WhatsApp</a> and we reply with details and a quotation.</p></section>
 </div>
