@@ -32,6 +32,13 @@ After adding variables, trigger a new deploy (Deploys > Trigger deploy).
 - **Leads**: every website enquiry, contact message and WhatsApp-button click with details lands here. Call or WhatsApp from the lead, set status, follow-up date and deal value, add notes. Download CSV any time.
 - **Settings**: numbers, hours, announcement bar, social links, prices on/off, analytics IDs. Also a full backup download.
 
+## New in this version
+- **About page photos:** the About page shows grey photo placeholders until you add real pictures. Go to **Settings > About page photos**, add a photo to each slot (showroom front, inside, testing, dispatch, delivery, customer project), press **Save settings**, then **Publish changes**.
+- **Product codes:** every machine gets a code like KIR-OVE-1A2B automatically. Type your own in the product editor if you prefer.
+- **Enquiries** now record the country, and the customer sees a reference number (KIR-XXXXXX) after sending. To also email that confirmation to customers, add `RESEND_API_KEY` and `NOTIFY_FROM` (an address on a domain you verified at resend.com).
+- **Category pages** have a banner, a machine count, sorting, and filters that appear only when enough machines share a specification (for example decks or capacity). Add specs to products in the admin and more filters appear.
+- **Contact page** shows a Google map of the address in Settings.
+
 ## Good to know
 - Prices are hidden by default (the old prices were placeholders). Turn on in Settings once real prices are in the products.
 - Fancy doors and home décor categories are ready but empty: add products with photos in the admin.

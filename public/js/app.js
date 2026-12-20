@@ -142,7 +142,7 @@
     if (f.name) lines.push('Name: ' + f.name);
     if (f.company) lines.push('Business: ' + f.company);
     if (f.phone) lines.push('Phone: ' + f.phone);
-    if (f.location) lines.push('Delivery location: ' + f.location);
+    if (f.location) lines.push('Delivery location: ' + f.location + (f.country ? ', ' + f.country : ''));
     if (f.businessType) lines.push('Business type: ' + f.businessType);
     if (f.timeframe) lines.push('Needed: ' + f.timeframe);
     if (f.notes) lines.push('Notes: ' + f.notes);
@@ -151,7 +151,7 @@
   function formValues() {
     if (!form) return {};
     var o = {};
-    ['name', 'phone', 'company', 'email', 'location', 'businessType', 'timeframe', 'notes'].forEach(function (k) { o[k] = (form.elements[k].value || '').trim(); });
+    ['name', 'phone', 'company', 'email', 'location', 'country', 'businessType', 'timeframe', 'notes'].forEach(function (k) { o[k] = (form.elements[k].value || '').trim(); });
     return o;
   }
   function renderItems() {
@@ -207,7 +207,7 @@
       e.preventDefault();
       var err = $('#enq-err'), f = formValues(), list = readList();
       var msg = !f.name ? 'Please enter your name.' : !validPhone(f.phone) ? 'Please enter a phone or WhatsApp number we can reach you on.' :
-        !f.location ? 'Please tell us the delivery location.' : (!list.length && !f.notes) ? 'Add at least one machine to your list, or describe what you need in the notes.' : '';
+        !f.location ? 'Please tell us the delivery city and state.' : !f.country ? 'Please enter the country.' : (!list.length && !f.notes) ? 'Add at least one machine to your list, or describe what you need in the notes.' : '';
       if (msg) { err.textContent = msg; err.hidden = false; return; }
       err.hidden = true;
       var btn = form.querySelector('button[type="submit"]');
@@ -215,6 +215,7 @@
       postLead(Object.assign({}, f, { source: 'enquiry', items: leadItems(), website: form.elements.website.value, page: location.pathname })).then(function (r) {
         if (!r.ok) throw new Error((r.body && r.body.error) || 'failed');
         track('generate_lead');
+        var rf = $('#enq-ref'); if (rf) rf.textContent = (r.body && r.body.ref) || '';
         writeList([]);
         form.hidden = true; itemsBox.parentNode.hidden = true;
         $('#enq-done').hidden = false;
@@ -234,14 +235,14 @@
     cf.addEventListener('submit', function (e) {
       e.preventDefault();
       var err = $('#contact-err'), ok = $('#contact-ok');
-      var f = { name: cf.elements.name.value.trim(), phone: cf.elements.phone.value.trim(), notes: cf.elements.notes.value.trim() };
+      var f = { name: cf.elements.name.value.trim(), phone: cf.elements.phone.value.trim(), email: cf.elements.email.value.trim(), notes: cf.elements.notes.value.trim() };
       var msg = !f.name ? 'Please enter your name.' : !validPhone(f.phone) ? 'Please enter a phone or WhatsApp number.' : !f.notes ? 'Please tell us what you are looking for.' : '';
       if (msg) { err.textContent = msg; err.hidden = false; return; }
       err.hidden = true;
       var btn = cf.querySelector('button[type="submit"]'); btn.disabled = true;
       postLead(Object.assign({}, f, { source: 'contact', website: cf.elements.website.value, page: location.pathname })).then(function (r) {
         if (!r.ok) throw new Error('failed');
-        track('generate_lead'); ok.hidden = false; cf.reset(); btn.disabled = false;
+        track('generate_lead'); $('#contact-ref').textContent = (r.body && r.body.ref) || ''; ok.hidden = false; cf.reset(); btn.disabled = false;
       }).catch(function () {
         btn.disabled = false; err.textContent = 'We could not send that just now. Please WhatsApp us instead.'; err.hidden = false;
       });
@@ -288,6 +289,29 @@
     $('#shop-reset').addEventListener('click', function () { qBox.value = ''; checks.forEach(function (c) { c.checked = false; }); apply(); });
     if (params.get('focus')) { if (det) det.open = true; qBox.focus(); }
     apply();
+  }
+
+  // ---------- category page: filters and sorting ----------
+  var cg = $('#cat-grid');
+  if (cg) {
+    var ccards = $$('#cat-grid > li'), csort = $('#cat-sort'), cfac = $$('[data-facet]'), ccount = $('#cat-count'), cempty = $('#cat-empty'), creset = $('#cat-reset');
+    var capply = function () {
+      var shown = 0, active = 0;
+      cfac.forEach(function (f) { if (f.value) active++; });
+      ccards.forEach(function (c) {
+        var ok = cfac.every(function (f) { return !f.value || c.getAttribute('data-f-' + f.getAttribute('data-facet')) === f.value; });
+        c.hidden = !ok; if (ok) shown++;
+      });
+      ccards.slice().sort(function (a, b) {
+        return csort.value === 'az' ? a.getAttribute('data-name').localeCompare(b.getAttribute('data-name')) : a.getAttribute('data-order') - b.getAttribute('data-order');
+      }).forEach(function (c) { cg.appendChild(c); });
+      ccount.textContent = shown === 1 ? '1 machine' : shown + ' machines';
+      cempty.hidden = shown !== 0;
+      creset.hidden = active === 0;
+    };
+    csort.addEventListener('change', capply);
+    cfac.forEach(function (f) { f.addEventListener('change', capply); });
+    creset.addEventListener('click', function () { cfac.forEach(function (f) { f.value = ''; }); capply(); });
   }
 
   // ---------- product gallery ----------

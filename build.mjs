@@ -9,7 +9,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { site as siteBase } from './data/site.mjs';
 import { divisions, solutions } from './data/taxonomy.mjs';
-import { deriveSpecs } from './lib/shared.mjs';
+import { deriveSpecs, slugify } from './lib/shared.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, 'public');
@@ -36,25 +36,21 @@ const cat0 = await loadCatalog();
 console.log('Catalogue source:', cat0.from);
 
 // uploaded photos live in the database: copy them into the site so pages do not depend on the API
+async function pullMedia(u) {
+  if (!u || !u.startsWith('/api/media/')) return u;
+  try {
+    const r = await fetch(apiBase + u, { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) return u;
+    const type = r.headers.get('content-type') || '';
+    const ext = /png/.test(type) ? 'png' : /jpe?g/.test(type) ? 'jpg' : 'webp';
+    const name = u.replace('/api/media/', '').replace(/[^a-z0-9]+/gi, '-') + '.' + ext;
+    fs.mkdirSync(path.join(OUT, 'img/u'), { recursive: true });
+    fs.writeFileSync(path.join(OUT, 'img/u', name), Buffer.from(await r.arrayBuffer()));
+    return '/img/u/' + name;
+  } catch { return u; }
+}
 async function localizeImages(products) {
-  const dir = path.join(OUT, 'img/u');
-  for (const p of products) {
-    for (const im of p.images) {
-      for (const k of ['src', 'sm']) {
-        const u = im[k];
-        if (!u || !u.startsWith('/api/media/')) continue;
-        try {
-          const r = await fetch(apiBase + u, { signal: AbortSignal.timeout(20000) });
-          if (!r.ok) continue;
-          const ext = /png/.test(r.headers.get('content-type') || '') ? 'png' : /jpe?g/.test(r.headers.get('content-type') || '') ? 'jpg' : 'webp';
-          const name = u.replace('/api/media/', '').replace(/[^a-z0-9]+/gi, '-') + '.' + ext;
-          fs.mkdirSync(dir, { recursive: true });
-          fs.writeFileSync(path.join(dir, name), Buffer.from(await r.arrayBuffer()));
-          im[k] = '/img/u/' + name;
-        } catch { /* keep the API URL */ }
-      }
-    }
-  }
+  for (const p of products) for (const im of p.images) for (const k of ['src', 'sm']) im[k] = await pullMedia(im[k]);
 }
 
 // settings saved in the admin override data/site.mjs
@@ -67,6 +63,15 @@ const merge = (a, b) => {
   return o;
 };
 const site = merge(siteBase, cat0.settings);
+const ABOUT_SLOTS = [
+  ['showroom-front', 'Showroom front', 'The Kelly Industrial Revolution showroom at Alaba International Market'],
+  ['showroom-inside', 'Inside the showroom', 'Equipment on display inside the showroom'],
+  ['testing', 'Testing a machine', 'A machine being tested before dispatch'],
+  ['dispatch', 'Packed for dispatch', 'Equipment packed and ready for dispatch'],
+  ['delivery', 'Delivery and installation', 'Equipment being delivered to a customer'],
+  ['customer-project', 'Customer project', 'A customer kitchen or bakery equipped by Kelly Industrial Revolution'],
+];
+if (cat0.from === 'database') for (const [key] of ABOUT_SLOTS) { const ph = site.aboutPhotos && site.aboutPhotos[key]; if (ph) { ph.src = await pullMedia(ph.src); ph.sm = await pullMedia(ph.sm); } }
 
 const categories = cat0.categories;
 const catBy = Object.fromEntries(categories.map((c) => [c.slug, c]));
@@ -96,6 +101,15 @@ const sUrl = (s) => `/solutions/${s.slug}/`;
 const mainImg = (p) => p.images[0] || null;
 const imgKind = (p, i = 0) => (p.images[i]?.kind === 'studio' ? 'studio' : 'scene');
 const hash = (f) => crypto.createHash('md5').update(fs.readFileSync(path.join(OUT, f))).digest('hex').slice(0, 8);
+const skuSeen = new Set();
+const skuPrefix = (slug) => { const w = slug.split('-').filter((x) => x !== 'and'); return (w.length > 1 ? w.map((x) => x[0]).join('') : w[0].slice(0, 3)).toUpperCase().slice(0, 3); };
+for (const p of products) {
+  if (!p.sku) {
+    const h = crypto.createHash('md5').update(String(p.id || p.slug)).digest('hex');
+    for (let n = 4; ; n++) { const code = `KIR-${skuPrefix(p.category)}-${h.slice(0, n).toUpperCase()}`; if (!skuSeen.has(code)) { p.sku = code; break; } }
+  }
+  skuSeen.add(p.sku);
+}
 const cutExists = (slug) => fs.existsSync(path.join(OUT, 'img/cut', slug + '.webp'));
 
 function write(rel, html) {
@@ -124,6 +138,7 @@ const I = {
   chev: '<svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>',
   burger: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   arrow: '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
+  camera: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15h8l3-5h14l3 5h8v22H6z"/><circle cx="24" cy="25" r="7"/></svg>',
   door: '<svg viewBox="0 0 160 220" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="20" y="10" width="120" height="200" rx="2"/><rect x="36" y="26" width="88" height="72" rx="44" ry="44"/><rect x="36" y="114" width="40" height="80"/><rect x="84" y="114" width="40" height="80"/><circle cx="118" cy="106" r="3.5"/><path d="M50 62h60M80 26v72"/></svg>',
 };
 const wImg = '<img src="/img/brand/whatsapp.svg" alt="" width="22" height="22">';
@@ -241,18 +256,18 @@ ${footer()}
 }
 
 // ------------------------------------------------------------------ product cards
-const waText = (p) => `Hello Kelly Industrial Revolution, I am interested in "${p.name}". Please send me a quotation and availability.\n${abs(pUrl(p))}`;
+const waText = (p) => `Hello Kelly Industrial Revolution, I am interested in "${p.name}". Please send me a quotation and availability.\nProduct code: ${p.sku}\n${abs(pUrl(p))}`;
 function chips(p) {
   const rows = (p.specs && p.specs.length ? p.specs : deriveSpecs(p.name)).slice(0, 3);
-  return rows.length ? `<ul class="spec-chips">${rows.map(([k, v]) => `<li>${esc(v)}</li>`).join('')}</ul>` : '';
+  return rows.length ? `<ul class="spec-chips">${rows.map(([k, v]) => `<li>${esc(/^\d+$/.test(v) ? `${v} ${k.toLowerCase()}` : v)}</li>`).join('')}</ul>` : '';
 }
 function priceLine(p) {
   if (p.status === 'soldout') return '<p class="pc-price">Currently unavailable</p>';
   return site.showPrices && p.price ? `<p class="pc-price has">${naira(p.price)}</p>` : '<p class="pc-price">Price on request</p>';
 }
-function card(p, { shop = false, order = 0 } = {}) {
+function card(p, { shop = false, order = 0, extra = null } = {}) {
   const c = catBy[p.category], im = mainImg(p), d = divOf(c);
-  const attrs = shop ? ` data-cat="${p.category}" data-div="${d.slug}" data-name="${esc(p.name.toLowerCase())}" data-hay="${esc((p.name + ' ' + c.name + ' ' + (p.tags || []).join(' ')).toLowerCase())}" data-order="${order}"` : '';
+  const attrs = shop ? ` data-cat="${p.category}" data-div="${d.slug}" data-name="${esc(p.name.toLowerCase())}" data-hay="${esc((p.name + ' ' + c.name + ' ' + (p.tags || []).join(' ') + ' ' + p.sku).toLowerCase())}" data-order="${order}"${extra ? extra(p) : ''}` : '';
   const img = im ? `<img src="${im.sm}" alt="" width="480" height="480" loading="lazy" decoding="async">` : '';
   return `<li${attrs}><article class="pc">
 <a class="pc-img ${imgKind(p)}" href="${pUrl(p)}" tabindex="-1" aria-hidden="true">${img}${p.condition && p.condition !== 'New' ? `<span class="tag">${esc(p.condition)}</span>` : ''}</a>
@@ -408,14 +423,32 @@ ${list.length ? `<h2 class="sub-h">All ${esc(d.name.toLowerCase())}</h2>${grid(l
   }));
 }
 
+const specRowsOf = (p) => (p.specs && p.specs.length ? p.specs : deriveSpecs(p.name));
+function facetsFor(list) {
+  const rows = list.map((p) => Object.fromEntries(specRowsOf(p)));
+  const keys = [...new Set(rows.flatMap((r) => Object.keys(r)))];
+  return keys.map((k) => ({ key: k, id: slugify(k), n: rows.filter((r) => r[k]).length, values: [...new Set(rows.map((r) => r[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })) }))
+    .filter((f) => f.n >= 3 && f.values.length >= 2 && f.values.length <= 8);
+}
+function catHead(c, d, items, n) {
+  const img = fs.existsSync(path.join(OUT, `img/c/${c.slug}.webp`)) ? `/img/c/${c.slug}.webp` : '';
+  const art = img ? `<div class="ph-img"><img src="${img}" alt="" width="640" height="420"></div>` : (d.image === null ? `<div class="ph-img"><span class="door-art">${I.door}</span></div>` : '');
+  return `<div class="phead phead-img"><div class="wrap">${crumbs(items)}<div class="ph-grid"><div><h1>${esc(c.name)}</h1><p>${esc(c.intro)}</p><p class="ph-meta">${n ? `${n} ${n === 1 ? 'machine' : 'machines'} listed` : 'Made to order'}</p></div>${art}</div></div></div>`;
+}
+
 // ------------------------------------------------------------------ CATEGORIES
 for (const c of categories) {
   const list = inCat(c.slug), d = divOf(c);
   const items = [['Home', '/'], [d.name, dUrl(d)], [c.name, cUrl(c)]];
   const also = (c.complements || []).map((s) => catBy[s]).filter(Boolean);
-  const body = `${pageHead(c.name, c.intro, items)}
+  const facets = list.length >= 3 ? facetsFor(list) : [];
+  const rowOf = (p) => Object.fromEntries(specRowsOf(p));
+  const bar = list.length >= 3 ? `<div class="catbar no-print"><p class="catbar-n" id="cat-count" aria-live="polite">${list.length} machines</p><div class="catbar-f">${facets.map((f) => `<label>${esc(f.key)}<select data-facet="${f.id}"><option value="">Any</option>${f.values.map((v) => `<option>${esc(v)}</option>`).join('')}</select></label>`).join('')}<label>Sort<select id="cat-sort"><option value="rel">Default</option><option value="az">Name A to Z</option></select></label><button type="button" class="linkbtn" id="cat-reset" hidden>Clear filters</button></div></div>` : '';
+  const catGrid = grid(list, { id: 'cat-grid', shop: true, extra: (p) => facets.map((f) => rowOf(p)[f.key] ? ` data-f-${f.id}="${esc(rowOf(p)[f.key])}"` : '').join('') });
+  const body = `${catHead(c, d, items, list.length)}
 <main id="main" class="main"><div class="wrap">
-  ${list.length ? grid(list) : `<div class="panel made"><h2>Tell us what you are looking for</h2><p>${esc(c.about)}</p><div class="hero-act"><a class="btn" href="/contact/">Send your idea</a><a class="btn btn-wa" href="${wa('Hello Kelly Industrial Revolution, I am looking for ' + c.name.toLowerCase() + '.')}" data-wa-track target="_blank" rel="noopener">${wImg}WhatsApp us</a></div></div>`}
+  ${bar}
+  ${list.length ? catGrid + '<p class="empty-note" id="cat-empty" hidden>No machines match those filters.</p>' : `<div class="panel made"><h2>Tell us what you are looking for</h2><p>${esc(c.about)}</p><div class="hero-act"><a class="btn" href="/contact/">Send your idea</a><a class="btn btn-wa" href="${wa('Hello Kelly Industrial Revolution, I am looking for ' + c.name.toLowerCase() + '.')}" data-wa-track target="_blank" rel="noopener">${wImg}WhatsApp us</a></div></div>`}
   ${list.length ? `<div class="about-cat"><div><h2>About ${esc(c.name.toLowerCase())}</h2><p>${esc(c.about)}</p></div>${c.uses?.length ? `<div><h3>Commonly used by</h3><ul class="tags">${c.uses.map((u) => `<li>${esc(u)}</li>`).join('')}</ul></div>` : ''}</div>` : ''}
   ${also.length ? `<h2 class="sub-h">Also consider</h2><ul class="alsos">${also.map((o) => `<li><a href="${cUrl(o)}"><strong>${esc(o.name)}</strong><span>${esc(trim(o.intro, 80))}</span></a></li>`).join('')}</ul>` : ''}
 </div></main>${ctaBand()}`;
@@ -458,10 +491,18 @@ for (const p of products) {
   const c = catBy[p.category], d = divOf(c), im = p.images;
   const items = [['Home', '/'], [d.name, dUrl(d)], [c.name, cUrl(c)], [p.name, pUrl(p)]];
   const same = inCat(p.category).filter((r) => r.slug !== p.slug).slice(0, 4);
+  const usedIn = solutions.filter((s) => s.groups.some(([, slugs]) => slugs.includes(p.category)));
+  const faq = [
+    ['How do I get the price?', 'Add the machine to your enquiry or message us on WhatsApp. We reply with the price and availability.'],
+    ['Can I see the machine before I buy?', `Yes. Visit the showroom at ${site.address.line}, ${site.address.area}. ${site.hours}. Message us first so we can confirm this model is on the floor.`],
+    ['What voltage, size and weight does it have?', 'We send the exact voltage, dimensions and weight with your quotation. Tell us your power supply and available space so we match the right model.'],
+    ['Do you deliver outside Lagos?', 'Tell us your delivery location in the enquiry. We confirm the delivery arrangements and cost in your quotation.'],
+    ['Is there a warranty?', 'We offer warranty and maintenance support. The terms for this machine are confirmed in your quotation.'],
+  ];
   const comp = [];
   for (const s of c.complements || []) { const f = inCat(s)[0]; if (f && comp.length < 4) comp.push(f); }
   const specRows = (p.specs && p.specs.length ? p.specs : deriveSpecs(p.name));
-  const table = [...specRows, ...(p.condition ? [['Condition', p.condition]] : []), ['Availability', p.status === 'soldout' ? 'Currently unavailable. Ask about alternatives.' : 'Confirm with your quotation'],
+  const table = [['Product code', p.sku], ...specRows, ...(p.condition ? [['Condition', p.condition]] : []), ['Availability', p.status === 'soldout' ? 'Currently unavailable. Ask about alternatives.' : 'Confirm with your quotation'],
     ['Voltage, size and weight', 'Sent with your quotation'], ['After-sales', 'Warranty and maintenance support']];
   const thumbs = im.length > 1 ? `<ul class="thumbs">${im.map((x, i) => `<li><a href="${x.src}" data-thumb data-kind="${x.kind}" aria-current="${i === 0}"><img src="${x.sm}" alt="Photo ${i + 1} of ${esc(p.name)}" width="72" height="72"></a></li>`).join('')}</ul>` : '';
   const priceBlock = site.showPrices && p.price && p.status !== 'soldout'
@@ -473,6 +514,7 @@ for (const p of products) {
   <div class="pp-info">
     <p class="pp-tags"><a href="${dUrl(d)}">${esc(d.name)}</a><a href="${cUrl(c)}">${esc(c.name)}</a>${p.condition && p.condition !== 'New' ? `<span class="tag-in">${esc(p.condition)}</span>` : ''}</p>
     <h1>${esc(p.name)}</h1>
+    <p class="pp-sku">Product code ${esc(p.sku)}</p>
     <p class="pp-desc">${esc(p.description || c.blurb)}</p>
     ${priceBlock}
     <div class="pp-box">
@@ -489,6 +531,11 @@ for (const p of products) {
   <section><h2>Specifications</h2><table class="spec-t"><tbody>${table.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></section>
   <section><h2>About this equipment</h2><p>${esc(c.about || c.blurb)}</p>${c.uses?.length ? `<h3>Commonly used by</h3><ul class="tags">${c.uses.map((u) => `<li>${esc(u)}</li>`).join('')}</ul>` : ''}<p>Need the exact dimensions, voltage or a different capacity? <a href="${wa(waText(p))}" target="_blank" rel="noopener">Ask us on WhatsApp</a> and we reply with details and a quotation.</p></section>
 </div>
+<div class="pp-more">
+  ${usedIn.length ? `<section><h2>Used in</h2><ul class="tags">${usedIn.map((s) => `<li><a href="${sUrl(s)}">${esc(s.name)}</a></li>`).join('')}</ul></section>` : ''}
+  <section><h2>Delivery and installation</h2><p>We arrange delivery to your location and confirm the cost and timing in your quotation. Ask about installation and a demonstration when you enquire, and we tell you what is available for this machine. Warranty and maintenance support continue after the sale.</p></section>
+  <section class="pp-faq"><h2>Common questions</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+</div>
 ${comp.length ? `<h2 class="sub-h">Complete the setup</h2>${grid(comp)}` : ''}
 ${same.length ? `<h2 class="sub-h">More ${esc(c.name.toLowerCase())}</h2>${grid(same)}` : ''}
 </div></main>${ctaBand()}`;
@@ -499,7 +546,7 @@ ${same.length ? `<h2 class="sub-h">More ${esc(c.name.toLowerCase())}</h2>${grid(
     title: p.seoTitle || `${p.name} | ${site.name}`,
     desc: trim(p.seoDescription || `${p.name} for sale in Lagos. ${(p.description || c.blurb)} Request a quotation from ${site.name}.`),
     path: pUrl(p), current: c.division, body, og: ogImg, ogType: 'product',
-    jsonld: [crumbLd(items), { '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.slug, category: c.name, image: im.map((x) => abs(x.src)), description: p.description || c.blurb, brand: { '@type': 'Brand', name: site.name }, ...offer }],
+    jsonld: [crumbLd(items), { '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.sku, category: c.name, image: im.map((x) => abs(x.src)), description: p.description || c.blurb, brand: { '@type': 'Brand', name: site.name }, ...offer }],
   }));
 }
 
@@ -515,7 +562,8 @@ write('enquiry/index.html', page({
     <div class="fld"><label for="e-phone">Phone or WhatsApp number</label><input id="e-phone" name="phone" type="tel" autocomplete="tel" required></div>
     <div class="fld"><label for="e-company">Business name <span class="hint">optional</span></label><input id="e-company" name="company" autocomplete="organization"></div>
     <div class="fld"><label for="e-email">Email <span class="hint">optional</span></label><input id="e-email" name="email" type="email" autocomplete="email"></div>
-    <div class="fld"><label for="e-loc">Delivery location</label><input id="e-loc" name="location" placeholder="City, state and country" required></div>
+    <div class="fld-2"><div class="fld"><label for="e-loc">Delivery city and state</label><input id="e-loc" name="location" placeholder="e.g. Ibadan, Oyo" required></div>
+    <div class="fld"><label for="e-country">Country</label><input id="e-country" name="country" value="Nigeria" autocomplete="country-name" required></div></div>
     <div class="fld-2"><div class="fld"><label for="e-type">Type of business</label><select id="e-type" name="businessType"><option value="">Choose</option><option>Restaurant or fast food</option><option>Bakery</option><option>Hotel or catering</option><option>Food or drink production</option><option>Supermarket or retail</option><option>Home or interiors</option><option>Other</option></select></div>
     <div class="fld"><label for="e-time">When do you need it?</label><select id="e-time" name="timeframe"><option value="">Choose</option><option>As soon as possible</option><option>Within a month</option><option>Within 3 months</option><option>Just planning</option></select></div></div>
     <div class="fld"><label for="e-notes">Notes <span class="hint">optional</span></label><textarea id="e-notes" name="notes" placeholder="Capacity, voltage, budget or anything else we should know"></textarea></div>
@@ -525,11 +573,16 @@ write('enquiry/index.html', page({
     <a class="btn btn-wa btn-block" id="enq-wa" data-wa-track target="_blank" rel="noopener">${wImg}Send on WhatsApp instead</a>
     <p class="pp-note">Free quotation. No payment is taken on this website.</p>
   </form>
-  <div class="panel done" id="enq-done" hidden><h2>Enquiry received</h2><p>Thank you. We will contact you on the number you gave, usually on WhatsApp, with your quotation.</p><div class="hero-act"><a class="btn" href="/shop/">Keep browsing</a><a class="btn btn-wa" href="${wa('Hello Kelly Industrial Revolution, I just sent an enquiry on your website.')}" data-wa-track target="_blank" rel="noopener">${wImg}Chat on WhatsApp</a></div></div>
+  <div class="panel done" id="enq-done" hidden><h2>Enquiry received</h2><p class="ref">Your reference: <strong id="enq-ref"></strong></p><p>Thank you. We will contact you on the number you gave, usually on WhatsApp, with your quotation. Quote the reference if you message us.</p><div class="hero-act"><a class="btn" href="/shop/">Keep browsing</a><a class="btn btn-wa" href="${wa('Hello Kelly Industrial Revolution, I just sent an enquiry on your website.')}" data-wa-track target="_blank" rel="noopener">${wImg}Chat on WhatsApp</a></div></div>
 </div></main>`,
 }));
 
 // ------------------------------------------------------------------ ABOUT
+const aboutFig = ([key, label, alt], cls = '') => {
+  const ph = site.aboutPhotos && site.aboutPhotos[key];
+  return ph ? `<figure class="ab-fig ${cls}"><img src="${esc(ph.src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(label)}</figcaption></figure>`
+    : `<figure class="ab-fig ${cls}"><div class="ab-ph" role="img" aria-label="${esc(label)}">${I.camera}<span>${esc(label)}</span></div><figcaption>${esc(label)}</figcaption></figure>`;
+};
 {
   const items = [['Home', '/'], ['About', '/about/']];
   write('about/index.html', page({
@@ -538,12 +591,19 @@ write('enquiry/index.html', page({
     path: '/about/', current: 'about', jsonld: [crumbLd(items), storeLd()],
     body: `${pageHead(`About ${site.name}`, 'A privately owned commercial and industrial equipment supplier in Alaba International Market, Lagos.', items)}
 <main id="main" class="main"><div class="wrap about">
-  <div class="prose"><h2>Who we are</h2><p>We are here because we listen to you. We supply commercial, kitchen, bakery and industrial equipment, and we aim to give you the best quality products and the best buying experience.</p>
-  <h2>What makes us different</h2><p>Our goal has always been to leave every customer happy and satisfied with their purchase. We treasure long-lasting relationships above everything else, and we would rather give you the information you need about a machine than push you to buy.</p>
-  <h2>Why customers choose us</h2><ul class="checks"><li>Quality products at reasonable prices</li><li>A wide range to choose from, plus equipment sourced on request</li><li>Free consultation and quotation</li><li>Fast delivery to your location</li><li>Warranty and maintenance support after the sale</li></ul>
-  <h2>What we supply</h2><ul class="checks">${divisions.map((d) => `<li><a href="${dUrl(d)}">${esc(d.name)}</a>. ${esc(d.intro)}</li>`).join('')}</ul></div>
+  <div class="prose">
+    <h2>Who we are</h2><p>We are here because we listen to you. We supply commercial, kitchen, bakery and industrial equipment, and we aim to give you the best quality products and the best buying experience.</p>
+    ${aboutFig(ABOUT_SLOTS[0], 'ab-lead')}
+    <h2>What we do</h2><ul class="checks">${divisions.map((d) => `<li><a href="${dUrl(d)}">${esc(d.name)}</a>. ${esc(d.intro)}</li>`).join('')}</ul>
+    <h2>How we work</h2>
+    <ol class="how">${[['Tell us what you need', 'Add machines to your enquiry list or describe your business. We can also source equipment on request.'], ['Free consultation', 'We recommend the right size and capacity for your volume and space.'], ['Clear quotation', 'You receive the price, availability and delivery time before you decide.'], ['Delivery to your location', 'We arrange delivery and confirm the timing with you.'], ['Support after the sale', 'Warranty and maintenance support keep the machine working for your business.']].map(([t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`).join('')}</ol>
+    <h2>Our commitment</h2><p>Our goal has always been to leave every customer happy and satisfied with their purchase. We treasure long-lasting relationships above everything else, and we would rather give you the information you need about a machine than push you to buy.</p>
+    <ul class="checks"><li>Quality products at reasonable prices</li><li>A wide range to choose from, plus equipment sourced on request</li><li>Free consultation and quotation</li><li>Fast delivery to your location</li><li>Warranty and maintenance support after the sale</li></ul>
+  </div>
   <aside class="panel"><h2>Visit the showroom</h2><p>${esc(site.address.line)}<br>${esc(site.address.area)}, ${esc(site.address.city)}</p><p>${esc(site.hours)}</p><p><a class="btn btn-block" href="/enquiry/">Request a quote</a></p><p><a class="btn btn-wa btn-block" href="${wa('Hello Kelly Industrial Revolution, I would like to visit your showroom.')}" data-wa-track target="_blank" rel="noopener">${wImg}WhatsApp us</a></p></aside>
-</div></main>${ctaBand()}`,
+</div>
+<section class="ab-gallery"><div class="wrap"><h2>The showroom and our work</h2><div class="ab-grid">${ABOUT_SLOTS.slice(1).map((sl) => aboutFig(sl)).join('')}</div></div></section>
+</main>${ctaBand()}`,
   }));
 }
 
@@ -561,17 +621,19 @@ write('enquiry/index.html', page({
   <p class="hero-act"><a class="btn btn-wa" href="${wa('Hello Kelly Industrial Revolution')}" data-wa-track target="_blank" rel="noopener">${wImg}WhatsApp ${esc(site.whatsappDisplay)}</a><a class="btn btn-line" href="tel:+${site.phone}">Call ${esc(site.phoneDisplay)}</a></p>
   <h2 class="sub-h">Opening hours</h2><p>${esc(site.hours)}.</p>
   <h2 class="sub-h">Showroom</h2><p>${esc(site.address.line)}<br>${esc(site.address.area)}, ${esc(site.address.city)}</p><p><a href="${mapsUrl}" target="_blank" rel="noopener">Get directions in Google Maps</a></p>
+  <div class="map"><iframe title="Map showing the showroom location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(site.address.line + ' ' + site.address.city + ' Nigeria')}&output=embed"></iframe></div>
   ${social.length ? `<h2 class="sub-h">Follow us</h2><p>${social.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(' &nbsp; ')}</p>` : ''}
 </div>
 <form class="panel" id="contact-form" novalidate>
   <h2>Send us a message</h2>
   <div class="fld"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
   <div class="fld"><label for="c-phone">Phone or WhatsApp number</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" required></div>
+  <div class="fld"><label for="c-email">Email <span class="hint">optional</span></label><input id="c-email" name="email" type="email" autocomplete="email"></div>
   <div class="fld"><label for="c-msg">What are you looking for?</label><textarea id="c-msg" name="notes" required placeholder="Equipment, doors or d\u00e9cor, quantity and location"></textarea></div>
   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <p class="form-err" id="contact-err" role="alert" hidden></p>
   <button class="btn btn-block" type="submit">Send message</button>
-  <p class="form-ok" id="contact-ok" role="status" hidden>Thank you. We will contact you shortly.</p>
+  <p class="form-ok" id="contact-ok" role="status" hidden>Thank you. We have your message and will contact you shortly. Your reference: <strong id="contact-ref"></strong></p>
 </form>
 </div></main>`,
   }));

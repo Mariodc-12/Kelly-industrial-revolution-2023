@@ -224,6 +224,7 @@
       '<label>Description<textarea id="f-desc" maxlength="4000" placeholder="What it does, who it suits, what makes it a good buy.">' + esc(p.description) + '</textarea></label>' +
       '<div class="two"><label>Condition<select id="f-cond">' + ['', 'New', 'UK-used', 'Refurbished'].map(function (c) { return '<option value="' + c + '"' + (c === p.condition ? ' selected' : '') + '>' + (c || 'Not stated') + '</option>'; }).join('') + '</select></label>' +
       '<label>Price in naira<span class="hint">Optional. Only shown if "Show prices" is on in Settings.</span><input id="f-price" type="number" min="0" inputmode="numeric" value="' + (p.price || '') + '"></label></div>' +
+      '<label>Product code<span class="hint">Optional. Leave blank and one is made automatically, like KIR-OVE-1A2B.</span><input id="f-sku" maxlength="24" value="' + esc(p.sku || '') + '"></label>' +
       '<label class="cb"><input type="checkbox" id="f-feat"' + (p.featured ? ' checked' : '') + '> Show on the home page as featured equipment</label></section>' +
       '<section class="card"><h2>Photos</h2><p class="hint" style="margin:4px 0 12px">The first photo is the main one. Clear photos on a plain background work best.</p><div class="imgs" id="imgs"></div>' +
       '<label class="drop"><input type="file" id="f-files" accept="image/*" multiple>Tap to add photos</label><p class="err" id="up-err" role="alert" hidden></p></section>' +
@@ -274,7 +275,7 @@
       var err = $('#pf-err'); err.hidden = true;
       var body = {
         name: $('#f-name').value.trim(), category: $('#f-cat').value, status: $('#f-status').value, featured: $('#f-feat').checked,
-        description: $('#f-desc').value.trim(), condition: $('#f-cond').value, price: $('#f-price').value,
+        sku: $('#f-sku').value.trim(), description: $('#f-desc').value.trim(), condition: $('#f-cond').value, price: $('#f-price').value,
         specs: specs.filter(function (r) { return r[0].trim() && r[1].trim(); }), images: images, tags: $('#f-tags').value,
         seoTitle: $('#f-seot').value.trim(), seoDescription: $('#f-seod').value.trim()
       };
@@ -358,7 +359,7 @@
         '<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="tel:' + esc(tel) + '">Call ' + esc(l.phone) + '</a><a class="btn wa" href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a>' + (l.email ? '<a class="btn ghost" href="mailto:' + esc(l.email) + '">Email</a>' : '') + '</div></div>' +
         '<div class="cols" style="margin-top:14px"><section class="card"><h2>Enquiry</h2>' +
         (l.items && l.items.length ? '<ul class="rows" style="margin:8px 0">' + l.items.map(function (i) { return '<li style="padding:6px 0">' + esc(i.name) + ' <b>x' + i.qty + '</b></li>'; }).join('') + '</ul>' : '') +
-        '<dl class="kv" style="margin:10px 0 0">' + [['Received', fmtDate(l.createdAt)], ['Source', l.source], ['Business', l.company], ['Business type', l.businessType], ['Location', l.location], ['Needed', l.timeframe], ['Message', l.notes]].filter(function (r) { return r[1]; }).map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></section>' +
+        '<dl class="kv" style="margin:10px 0 0">' + [['Received', fmtDate(l.createdAt)], ['Source', l.source], ['Business', l.company], ['Business type', l.businessType], ['Location', l.location], ['Country', l.country], ['Needed', l.timeframe], ['Message', l.notes]].filter(function (r) { return r[1]; }).map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></section>' +
         '<section class="card"><h2>Follow-up</h2><div class="form" style="margin-top:10px"><label>Status<select id="l-st">' + LEAD_STATUSES.map(function (s) { return '<option value="' + s + '"' + (s === l.status ? ' selected' : '') + '>' + STATUS_LABEL[s] + '</option>'; }).join('') + '</select></label>' +
         '<label>Follow up on<input type="date" id="l-fu" value="' + esc(l.followUpAt) + '"></label><label>Deal value in naira<input type="number" id="l-val" min="0" inputmode="numeric" value="' + (l.value || '') + '"></label>' +
         '<button class="btn" id="l-save">Save</button></div></section></div>' +
@@ -382,6 +383,8 @@
   function viewSettings() {
     api('settings').then(function (r) {
       var s = r.settings, a = s.address || {}, so = s.social || {};
+      var ABOUT = [['showroom-front', 'Showroom front'], ['showroom-inside', 'Inside the showroom'], ['testing', 'Testing a machine'], ['dispatch', 'Packed for dispatch'], ['delivery', 'Delivery and installation'], ['customer-project', 'Customer project']];
+      var about = JSON.parse(JSON.stringify(s.aboutPhotos || {}));
       var f = function (id, label, val, hint, type) { return '<label>' + label + (hint ? '<span class="hint">' + hint + '</span>' : '') + '<input id="' + id + '" type="' + (type || 'text') + '" value="' + esc(val || '') + '"></label>'; };
       shell('settings', '<div class="head"><h1>Settings</h1></div><p class="muted" style="margin-top:0">Anything you leave blank keeps the website\u2019s built-in value. Changes appear after you publish.</p><form class="form" id="sf">' +
         '<section class="card form"><h2>Contact</h2><div class="two">' + f('s-wa', 'WhatsApp number', s.whatsapp, 'Digits with country code, e.g. 2347045906030') + f('s-wad', 'WhatsApp as shown', s.whatsappDisplay, 'e.g. 0704 590 6030') +
@@ -389,10 +392,28 @@
         f('s-hours', 'Opening hours', s.hours, 'e.g. Open Monday to Saturday, 6am to 11pm') + f('s-ann', 'Announcement bar', s.announcement, 'Replaces the opening hours line at the top of every page. Leave blank for none.') + '</section>' +
         '<section class="card form"><h2>Address</h2>' + f('s-line', 'Street and market', a.line) + '<div class="two">' + f('s-area', 'Area', a.area) + f('s-city', 'City', a.city) + '</div></section>' +
         '<section class="card form"><h2>Social links</h2>' + f('s-ig', 'Instagram', so.instagram, 'Full link starting with https://') + f('s-fb', 'Facebook', so.facebook) + f('s-tt', 'TikTok', so.tiktok) + '</section>' +
+        '<section class="card"><h2>About page photos</h2><p class="hint" style="margin:4px 0 12px">Real photos replace the grey placeholders on the About page. Use clear, bright photos taken sideways (landscape). Save settings, then Publish.</p><div class="imgs" id="abimgs"></div><p class="err" id="ab-err" role="alert" hidden></p></section>' +
         '<section class="card form"><h2>Prices and tracking</h2><label class="cb"><input type="checkbox" id="s-prices"' + (s.showPrices ? ' checked' : '') + '> Show naira prices on products (otherwise customers see "Price on request")</label>' +
         '<div class="two">' + f('s-ga', 'Google Analytics ID', s.googleAnalyticsId, 'Starts with G-') + f('s-px', 'Meta (Facebook) Pixel ID', s.metaPixelId) + '</div></section>' +
         '<section class="card"><h2>Change password</h2><div class="form" id="pwbox" style="margin-top:10px"><button type="button" class="btn ghost" id="pw-open" style="justify-self:start">Change my password</button></div></section>' +
         '<div class="savebar"><button class="btn" type="submit">Save settings</button><a class="btn ghost" href="/api/admin/export">Download a backup</a></div></form>');
+      function paintAbout() {
+        $('#abimgs').innerHTML = ABOUT.map(function (x) {
+          var ph = about[x[0]];
+          return '<div class="img" data-k="' + x[0] + '">' + (ph ? '<img src="' + esc(ph.sm || ph.src) + '" alt="">' : '<div class="img-empty" style="aspect-ratio:1;display:grid;place-items:center;background:#e9eeea;color:#5b6b61;font-size:.85rem;text-align:center;padding:6px">No photo yet</div>') +
+            '<div class="main">' + esc(x[1]) + '</div><div class="ctl"><label class="btn ghost sm" style="flex:1;margin:0;cursor:pointer">' + (ph ? 'Replace' : 'Add photo') + '<input type="file" accept="image/*" data-up style="display:none"></label>' + (ph ? '<button type="button" data-rm aria-label="Remove photo">Remove</button>' : '') + '</div></div>';
+        }).join('');
+      }
+      paintAbout();
+      $('#abimgs').addEventListener('change', function (e) {
+        var card = e.target.closest('.img'); if (!card || !e.target.files[0]) return;
+        var key = card.dataset.k, err = $('#ab-err'); err.hidden = true; card.style.opacity = '.5';
+        processFile(e.target.files[0]).then(function (d) { return api('upload', 'POST', d); }).then(function (r) { about[key] = { src: r.image.src, sm: r.image.sm }; paintAbout(); toast('Photo added. Press Save settings.'); })
+          .catch(function (er) { card.style.opacity = ''; err.textContent = er.message; err.hidden = false; });
+      });
+      $('#abimgs').addEventListener('click', function (e) {
+        var card = e.target.closest('.img'); if (card && e.target.closest('[data-rm]')) { delete about[card.dataset.k]; paintAbout(); }
+      });
       $('#pw-open').addEventListener('click', function () {
         $('#pwbox').innerHTML = '<form id="pf3" class="form">' + pwFields() + '<button class="btn" type="submit" style="justify-self:start">Save new password</button></form>';
         $('#pf3').addEventListener('submit', function (e) { submitPassword(e, function () { toast('Password changed'); viewSettings(); }); });
@@ -403,7 +424,7 @@
         api('settings', 'PUT', {
           whatsapp: v('s-wa'), whatsappDisplay: v('s-wad'), phone: v('s-ph'), phoneDisplay: v('s-phd'), hours: v('s-hours'), announcement: v('s-ann'),
           address: { line: v('s-line'), area: v('s-area'), city: v('s-city') }, social: { instagram: v('s-ig'), facebook: v('s-fb'), tiktok: v('s-tt') },
-          showPrices: $('#s-prices').checked, googleAnalyticsId: v('s-ga'), metaPixelId: v('s-px')
+          aboutPhotos: about, showPrices: $('#s-prices').checked, googleAnalyticsId: v('s-ga'), metaPixelId: v('s-px')
         }).then(function () { toast('Saved. Publish to update the website.'); }).catch(function (er) { toast(er.message, true); });
       });
     }).catch(function (e) { toast(e.message, true); });

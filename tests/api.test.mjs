@@ -57,6 +57,12 @@ test('first-time import, then catalogue is public', async () => {
   assert.equal(cat.body.categories.length, seed.categories.length);
 });
 
+test('product code is kept when saved', async () => {
+  const c = await call('POST', '/api/admin/products', { name: 'Coded Oven', category: 'ovens', sku: 'kir-ov-0001' });
+  assert.equal(c.body.product.sku, 'KIR-OV-0001');
+  await call('DELETE', '/api/admin/products/' + c.body.product.id);
+});
+
 test('product create, edit, draft hidden, duplicate, delete', async () => {
   const c = await call('POST', '/api/admin/products', { name: 'Test Spiral Mixer 25kg', category: 'mixers', description: 'Heavy dough', status: 'published', specs: [['Capacity', '25 kg']] });
   assert.equal(c.status, 201);
@@ -103,12 +109,15 @@ test('leads: honeypot, validation, capture, dedupe, CRM updates, csv', async () 
   assert.equal((await L({ name: 'Ada', phone: '12' }, '2.2.2.3')).status, 400);
   const first = await L({ name: 'Ada Obi', phone: '0803 123 4567', source: 'whatsapp', items: [{ slug: 'x', name: 'Oven', qty: 2 }] }, '3.3.3.3');
   assert.equal(first.status, 200);
-  const second = await L({ name: 'Ada Obi', phone: '08031234567', source: 'enquiry', location: 'Abuja', notes: '=cmd()' }, '3.3.3.3');
+  const second = await L({ name: 'Ada Obi', phone: '08031234567', source: 'enquiry', location: 'Abuja', country: 'Nigeria', notes: '=cmd()' }, '3.3.3.3');
+  assert.match(second.body.ref, /^KIR-[0-9A-Z]{6}$/);
+  assert.equal(first.body.ref, second.body.ref);
   assert.equal(second.body.id, first.body.id, 'same person within 30 min is one lead');
   const list = await call('GET', '/api/admin/leads');
   assert.equal(list.body.leads.length, 1, 'honeypot lead was not stored');
   const lead = list.body.leads[0];
   assert.equal(lead.source, 'enquiry');
+  assert.equal(lead.country, 'Nigeria');
   assert.equal(lead.items.length, 1);
   const p = await call('PATCH', '/api/admin/leads/' + lead.id, { status: 'quoted', followUpAt: '2020-01-01', value: '1500000' });
   assert.equal(p.body.lead.status, 'quoted');
@@ -131,6 +140,8 @@ test('settings are whitelisted; publish needs a build hook', async () => {
   assert.equal(s.body.settings.hacked, undefined);
   assert.equal(s.body.settings.social.facebook, undefined);
   assert.equal(s.body.settings.social.tiktok, 'https://tiktok.com/@kelly');
+  const ap = await call('PUT', '/api/admin/settings', { aboutPhotos: { 'showroom-front': { src: '/api/media/abc123def456/full' }, 'testing': { src: 'https://evil.test/x.png' }, 'bogus': { src: '/api/media/abc123def456/full' } } });
+  assert.deepEqual(Object.keys(ap.body.settings.aboutPhotos), ['showroom-front'], 'only known slots with our own media URLs are kept');
   assert.equal((await call('POST', '/api/admin/publish', {})).status, 501);
   const health = await call('GET', '/api/admin/health');
   assert.equal(health.body.passwordChanged, true);

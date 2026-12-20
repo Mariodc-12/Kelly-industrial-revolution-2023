@@ -454,3 +454,56 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .inv-t td:nth-child(2), .inv-t th:nth-child(2) { display: table-cell; }
   .inv-t th:last-child, .inv-t td:last-child { display: none; }
 }
+
+/* category banner, filters */
+.phead-img .ph-grid { display: grid; gap: 22px; align-items: center; }
+.phead-img .ph-img { background: var(--steel); border: 1px solid var(--line); aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; }
+.phead-img .ph-img img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.phead-img .ph-img .door-art { width: 34%; }
+.ph-meta { margin-top: 14px !important; font-weight: 600; color: var(--ink) !important; }
+.catbar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.catbar-n { margin: 0; font-weight: 600; }
+.catbar-f { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.catbar-f label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.catbar-f select { min-height: 42px; padding: 0 10px; border: 1px solid #98a69d; border-radius: 2px; background: #fff; min-width: 130px; }
+.linkbtn { background: none; border: 0; padding: 8px 0; color: var(--kelly); text-decoration: underline; cursor: pointer; }
+.empty-note { padding: 30px 0; color: var(--slate); }
+/* product extras */
+.pp-sku { margin: -4px 0 14px; font-size: 14px; color: var(--slate); letter-spacing: .02em; }
+.pp-more { display: grid; gap: 36px; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line); }
+.pp-more section > p { color: var(--slate); max-width: 62ch; }
+.pp-faq details { border-top: 1px solid var(--line); }
+.pp-faq details:last-child { border-bottom: 1px solid var(--line); }
+.pp-faq summary { cursor: pointer; padding: 14px 28px 14px 0; font-weight: 600; list-style: none; position: relative; }
+.pp-faq summary::-webkit-details-marker { display: none; }
+.pp-faq summary::after { content: '+'; position: absolute; right: 4px; top: 11px; font-size: 22px; font-weight: 400; color: var(--kelly); }
+.pp-faq details[open] summary::after { content: '\2212'; }
+.pp-faq details p { margin: 0 0 16px; color: var(--slate); max-width: 62ch; }
+/* contact and enquiry */
+.map { margin-top: 18px; border: 1px solid var(--line); aspect-ratio: 4 / 3; background: var(--steel-2); }
+.map iframe { width: 100%; height: 100%; border: 0; display: block; }
+.ref { font-size: 1.1rem; margin-bottom: 8px; }
+/* about */
+.how { list-style: none; counter-reset: h; display: grid; margin: 0 0 1.6em; }
+.how li { counter-increment: h; position: relative; padding: 16px 0 16px 56px; border-top: 1px solid var(--line); display: grid; gap: 2px; }
+.how li:last-child { border-bottom: 1px solid var(--line); }
+.how li::before { content: counter(h); position: absolute; left: 0; top: 14px; width: 36px; height: 36px; display: grid; place-items: center; background: var(--forge); color: var(--brass); font: 700 16px var(--head); }
+.how span { color: var(--slate); }
+.ab-fig { margin: 0; }
+.ab-fig img, .ab-ph { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--steel); }
+.ab-ph { display: grid; place-items: center; align-content: center; gap: 10px; color: #7d8d83; border: 1px dashed #9fb0a5; background: repeating-linear-gradient(135deg, var(--steel-2), var(--steel-2) 14px, var(--steel) 14px, var(--steel) 15px); }
+.ab-ph svg { width: 52px; height: 52px; }
+.ab-ph span { font-weight: 600; font-size: 15px; }
+.ab-fig figcaption { font-size: 14px; color: var(--slate); padding-top: 8px; }
+.ab-lead { margin: 22px 0 34px; }
+.ab-lead .ab-ph, .ab-lead img { aspect-ratio: 16 / 9; }
+.ab-gallery { background: var(--steel-2); border-top: 1px solid var(--line); padding: 44px 0 52px; margin-top: 20px; }
+.ab-grid { display: grid; gap: 22px; margin-top: 18px; }
+@media (min-width: 720px) { .ab-grid { grid-template-columns: repeat(2, 1fr); } .catbar { flex-wrap: nowrap; } }
+@media (min-width: 1040px) {
+  .phead-img .ph-grid { grid-template-columns: 1.2fr 1fr; gap: 56px; }
+  .ab-grid { grid-template-columns: repeat(3, 1fr); }
+  .pp-more { grid-template-columns: 1fr 1fr; gap: 40px 56px; }
+  .pp-more .pp-faq { grid-column: 1 / -1; }
+}
+@media print { .catbar, .map { display: none !important; } }
