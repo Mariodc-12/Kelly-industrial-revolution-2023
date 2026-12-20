@@ -289,8 +289,8 @@ const pageHead = (title, intro, items) => `<div class="phead"><div class="wrap">
     .map((s, i) => `<img class="lu lu${i + 1}" src="/img/cut/${s}.webp" alt="${esc(prodBy[s]?.name || '')}" width="500" height="500" ${i < 3 ? '' : 'loading="lazy"'}>`).join('');
   const divPanels = divisions.map((d) => {
     const cs = catsIn(d), n = cs.reduce((a, c) => a + inCat(c.slug).length, 0);
-    const art = d.image && cutExists(d.image) ? `<img src="/img/cut/${d.image}.webp" alt="" width="420" height="420" loading="lazy">` : `<span class="door-art">${I.door}</span>`;
-    return `<li class="dv${d.image ? '' : ' dv-dark'}"><div class="dv-art">${art}</div><div class="dv-body"><h3><a href="${dUrl(d)}">${esc(d.name)}</a></h3><p>${esc(d.intro)}</p><ul class="dv-cats">${cs.map((c) => `<li><a href="${cUrl(c)}">${esc(c.name)}</a></li>`).join('')}</ul><span class="dv-n">${n ? `${n} ${unitOf(d, n)}` : 'Made to order'}</span></div></li>`;
+    const art = d.image && cutExists(d.image) ? `<img src="/img/cut/${d.image}.webp" alt="" width="420" height="420" loading="lazy">` : `<img src="/img/c/fancy-doors.webp" alt="" width="640" height="420" loading="lazy">`;
+    return `<li class="dv${d.image ? '' : ' dv-photo'}"><div class="dv-art">${art}</div><div class="dv-body"><h3><a href="${dUrl(d)}">${esc(d.name)}</a></h3><p>${esc(d.intro)}</p><ul class="dv-cats">${cs.map((c) => `<li><a href="${cUrl(c)}">${esc(c.name)}</a></li>`).join('')}</ul><span class="dv-n">${n ? `${n} ${unitOf(d, n)}` : 'Made to order'}</span></div></li>`;
   }).join('');
   const body = `<main id="main">
 <section class="hero"><div class="wrap hero-in">
@@ -345,7 +345,7 @@ const pageHead = (title, intro, items) => `<div class="phead"><div class="wrap">
 </div></section>
 
 <section class="sec sec-steel"><div class="wrap int">
-  <div class="int-art" aria-hidden="true"><span class="door-art">${I.door}</span></div>
+  <div class="int-art" aria-hidden="true"><img src="/img/c/fancy-doors.webp" alt="" width="640" height="420" loading="lazy"></div>
   <div class="int-text"><h2>Fancy doors and home d\u00e9cor</h2><p>Beyond equipment, we supply decorative and security doors and d\u00e9cor for homes, hotels, restaurants and offices. Tell us the style, size and quantity, and send a photo if you have one. We reply with options and a quotation.</p><div class="hero-act"><a class="btn" href="${dUrl(divisions[5])}">See doors and d\u00e9cor</a><a class="btn btn-line" href="/contact/">Send us your idea</a></div></div>
 </div></section>
 ${ctaBand()}
@@ -409,9 +409,10 @@ ${ctaBand()}
 for (const d of divisions) {
   const cs = catsIn(d), list = cs.flatMap((c) => inCat(c.slug));
   const items = [['Home', '/'], ['Equipment', '/shop/'], [d.name, dUrl(d)]];
-  const tiles = cs.map((c) => {
+  const tiles = cs.filter((c) => inCat(c.slug).length || fs.existsSync(path.join(OUT, `img/c/${c.slug}.webp`))).map((c) => {
     const n = inCat(c.slug).length, first = inCat(c.slug).find((p) => cutExists(p.slug));
-    const art = first ? `<img src="/img/cut/${first.slug}.webp" alt="" width="300" height="300" loading="lazy">` : (d.image === null ? `<span class="door-art sm">${I.door}</span>` : '');
+    const catImg = fs.existsSync(path.join(OUT, `img/c/${c.slug}.webp`));
+    const art = first ? `<img src="/img/cut/${first.slug}.webp" alt="" width="300" height="300" loading="lazy">` : (catImg ? `<img class="ct-photo" src="/img/c/${c.slug}.webp" alt="" width="640" height="420" loading="lazy">` : '');
     return `<li class="ct"><a href="${cUrl(c)}"><span class="ct-art">${art}</span><span class="ct-t">${esc(c.name)}</span><span class="ct-n">${n ? `${n} ${unitOf(d, n)}` : 'Made to order'}</span></a></li>`;
   }).join('');
   const body = `${pageHead(d.name, d.intro, items)}
@@ -433,7 +434,7 @@ function facetsFor(list) {
 }
 function catHead(c, d, items, n) {
   const img = fs.existsSync(path.join(OUT, `img/c/${c.slug}.webp`)) ? `/img/c/${c.slug}.webp` : '';
-  const art = img ? `<div class="ph-img"><img src="${img}" alt="" width="640" height="420"></div>` : (d.image === null ? `<div class="ph-img"><span class="door-art">${I.door}</span></div>` : '');
+  const art = img ? `<div class="ph-img"><img src="${img}" alt="" width="640" height="420"></div>` : '';
   return `<div class="phead phead-img"><div class="wrap">${crumbs(items)}<div class="ph-grid"><div><h1>${esc(c.name)}</h1><p>${esc(c.intro)}</p><p class="ph-meta">${n ? `${n} ${unitOf(d, n)} listed` : 'Made to order'}</p></div>${art}</div></div></div>`;
 }
 

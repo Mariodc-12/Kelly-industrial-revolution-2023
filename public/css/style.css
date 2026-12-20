@@ -525,3 +525,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .floor { bottom: 26px; left: 0; right: 0; }
 }
 @media (min-width: 720px) { .fab-wa { width: 52px; height: 52px; } }
+
+/* doors: real photos instead of line icon */
+.dv-photo .dv-art { padding: 0; height: 100%; }
+.dv-photo .dv-art img { width: 100%; height: 100%; object-fit: cover; filter: none; }
+.int-art { padding: 0; overflow: hidden; }
+.int-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ct-art img.ct-photo { width: 100%; height: 100%; object-fit: cover; }
