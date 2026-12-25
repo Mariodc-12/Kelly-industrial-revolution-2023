@@ -4,6 +4,8 @@
 //   node scripts/make-seed.mjs
 import fs from 'node:fs';
 import { products } from '../data/products.mjs';
+import { stock } from '../data/stock.mjs';
+import { slugify } from '../lib/shared.mjs';
 import { categories } from '../data/taxonomy.mjs';
 import { site } from '../data/site.mjs';
 import { deriveSpecs } from '../lib/shared.mjs';
@@ -26,5 +28,12 @@ const seed = {
     tags: [], seoTitle: '', seoDescription: '', order, createdAt: now, updatedAt: now,
   })),
 };
+const base = seed.products.length;
+seed.products.push(...stock.map((s, i) => ({
+  id: slugify(s.name), slug: slugify(s.name), name: s.name, category: s.category, status: 'published', featured: false,
+  description: s.note, batch: 'stock-1', condition: '', price: null, specs: deriveSpecs(s.name),
+  images: [{ src: '/img/coming-soon.webp', sm: '/img/coming-soon-sm.webp', kind: 'studio' }],
+  tags: [], seoTitle: '', seoDescription: '', order: base + i, createdAt: now, updatedAt: now,
+})));
 fs.writeFileSync(new URL('../data/seed.json', import.meta.url), JSON.stringify(seed, null, 1));
 console.log('seed:', seed.products.length, 'products,', seed.categories.length, 'categories');
